@@ -1,0 +1,4034 @@
+{
+  "split": "test",
+  "date": "2026-12-25",
+  "dataset_revision": "71ac0d0bd1f951d2d6b70311f7d2ae404e1ffa82",
+  "settings": {
+    "db_path": ".data/eval",
+    "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "llm_model": "gemini-3.5-flash-lite",
+    "chunk_size": 500,
+    "chunk_overlap": 50,
+    "k": 10,
+    "min_confidence": 0.5,
+    "fallback": "corpus",
+    "trust_gate": true,
+    "max_question_chars": 1000,
+    "session_limit": 5,
+    "daily_limit": 50
+  },
+  "summary": {
+    "plain": {
+      "answerable": {
+        "n": 60,
+        "correct": 24,
+        "abstained": 33,
+        "wrong": 3,
+        "error": 0,
+        "success_ci95": [
+          0.28569303003765506,
+          0.5263417560579315
+        ],
+        "wrong_ci95": [
+          0.01714919117914121,
+          0.13700734625099836
+        ]
+      },
+      "unanswerable": {
+        "n": 40,
+        "correct": 0,
+        "abstained": 39,
+        "wrong": 1,
+        "error": 0,
+        "success_ci95": [
+          0.8711834051199223,
+          0.9955732825922052
+        ],
+        "wrong_ci95": [
+          0.004426717407794919,
+          0.1288165948800778
+        ]
+      },
+      "unverified": 0,
+      "latency_median": 1.2767216454958543,
+      "latency_p95": 4.446223082952201,
+      "calls_per_question": 1,
+      "tokens_per_question": 1634.15
+    },
+    "crag": {
+      "answerable": {
+        "n": 60,
+        "correct": 28,
+        "abstained": 30,
+        "wrong": 2,
+        "error": 0,
+        "success_ci95": [
+          0.34627701540988,
+          0.5910679132886489
+        ],
+        "wrong_ci95": [
+          0.009189126490150246,
+          0.11363987528925378
+        ]
+      },
+      "unanswerable": {
+        "n": 40,
+        "correct": 0,
+        "abstained": 39,
+        "wrong": 1,
+        "error": 0,
+        "success_ci95": [
+          0.8711834051199223,
+          0.9955732825922052
+        ],
+        "wrong_ci95": [
+          0.004426717407794919,
+          0.1288165948800778
+        ]
+      },
+      "unverified": 0,
+      "latency_median": 5.129994687042199,
+      "latency_p95": 10.924468957120553,
+      "calls_per_question": 3.14,
+      "tokens_per_question": 3270.67
+    },
+    "crag_trust": {
+      "answerable": {
+        "n": 60,
+        "correct": 26,
+        "abstained": 32,
+        "wrong": 2,
+        "error": 0,
+        "success_ci95": [
+          0.3157220039440064,
+          0.5589678534530513
+        ],
+        "wrong_ci95": [
+          0.009189126490150246,
+          0.11363987528925378
+        ]
+      },
+      "unanswerable": {
+        "n": 40,
+        "correct": 0,
+        "abstained": 39,
+        "wrong": 1,
+        "error": 0,
+        "success_ci95": [
+          0.8711834051199223,
+          0.9955732825922052
+        ],
+        "wrong_ci95": [
+          0.004426717407794919,
+          0.1288165948800778
+        ]
+      },
+      "unverified": 0,
+      "latency_median": 5.697374749579467,
+      "latency_p95": 13.154530542902648,
+      "calls_per_question": 3.53,
+      "tokens_per_question": 3547.06
+    }
+  },
+  "questions": [
+    {
+      "id": 2091,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Which company, known for ranking local search results based on relevance, distance, and prominence according to an article from The Verge, is also mentioned in two TechCrunch articles, one discussing the lack of planned additional measures for a video platform in the next six months, and the other citing a class action antitrust suit for siphoning off content, readers, and ad revenue from news publishers?",
+      "answer": "Google",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google is the company known for ranking local search results based on relevance, distance, and prominence according to The Verge [9], and is mentioned in TechCrunch articles regarding an antitrust suit for siphoning off news publishers' content and ad revenue [1], and the US v Google antitrust trial [2].",
+          "confidence": null,
+          "seconds": 1.3569060417357832,
+          "calls": 1,
+          "tokens": 1656
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google is the company known for ranking local search results based on relevance, distance, and prominence according to The Verge [3], and is also mentioned in TechCrunch articles regarding a video platform and a class action antitrust suit for siphoning off content, readers, and ad revenue from news publishers [1].",
+          "confidence": null,
+          "seconds": 3.2484562508761883,
+          "calls": 2,
+          "tokens": 2213
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google is the company known for ranking local search results based on relevance, distance, and prominence according to The Verge [3], and is also mentioned in TechCrunch articles regarding a video platform and a class action antitrust suit for siphoning off content, readers, and ad revenue from news publishers [1].",
+          "confidence": 0.6666666666666666,
+          "seconds": 7.389597916742787,
+          "calls": 3,
+          "tokens": 2852
+        }
+      }
+    },
+    {
+      "id": 382,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Who is the individual that has become a significant figure in the realm of artificial intelligence, particularly due to their association with generative AI technology and the envisioning of AI agents to assist with various tasks, and whose integrity was questioned by a prevailing theory as mentioned in articles from both Fortune and TechCrunch?",
+      "answer": "Sam Altman",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.431468084221706,
+          "calls": 1,
+          "tokens": 1461
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 9.372480417136103,
+          "calls": 3,
+          "tokens": 3018
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 9.373638957971707,
+          "calls": 3,
+          "tokens": 3018
+        }
+      }
+    },
+    {
+      "id": 74,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Which football club, recently discussed in articles from 'The Guardian', 'The Roar | Sports Writers Blog', and 'BBC News - Entertainment & Arts', had a significant change in league position due to a points penalty after a series of wins, and is recognized for its history and community importance as emphasized by Farhad Moshiri following an introduction by its late chairman Bill Kenwright?",
+      "answer": "Everton Football Club",
+      "systems": {
+        "plain": {
+          "outcome": "wrong",
+          "status": "answered",
+          "short_answer": "Everton",
+          "text": "Everton is the football club that experienced a significant change in league position due to a points penalty after a series of wins [7], and is recognized for its history and community importance as emphasized by Farhad Moshiri following an introduction by its late chairman Bill Kenwright [2], [6].",
+          "confidence": null,
+          "seconds": 4.344003123929724,
+          "calls": 1,
+          "tokens": 1665
+        },
+        "crag": {
+          "outcome": "wrong",
+          "status": "answered",
+          "short_answer": "Everton",
+          "text": "Everton is the football club that experienced a significant change in league position dropping into the bottom three due to a points penalty [2]. Farhad Moshiri was introduced to the club by its late chairman Bill Kenwright, and Moshiri has emphasized the club's history and heritage [1].",
+          "confidence": null,
+          "seconds": 4.079267791705206,
+          "calls": 2,
+          "tokens": 2097
+        },
+        "crag_trust": {
+          "outcome": "wrong",
+          "status": "answered",
+          "short_answer": "Everton",
+          "text": "Everton is the football club that experienced a significant change in league position dropping into the bottom three due to a points penalty [2]. Farhad Moshiri was introduced to the club by its late chairman Bill Kenwright, and Moshiri has emphasized the club's history and heritage [1].",
+          "confidence": 1.0,
+          "seconds": 5.69506345782429,
+          "calls": 3,
+          "tokens": 2613
+        }
+      }
+    },
+    {
+      "id": 2374,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Who is the individual that presented himself as a trustworthy figure in the cryptocurrency industry according to The Verge, was informed about a significant financial discrepancy after a judge's intervention, and is alleged by the prosecution in a TechCrunch article to have committed fraud for personal gains?",
+      "answer": "Sam Bankman-Fried",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.9600806669332087,
+          "calls": 1,
+          "tokens": 1591
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "Sam Bankman-Fried presented himself as a trustworthy figure and was informed about the financial discrepancy and alleged fraud for personal gains [1], [2].",
+          "confidence": null,
+          "seconds": 2.0883567491546273,
+          "calls": 2,
+          "tokens": 2046
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "Sam Bankman-Fried presented himself as a trustworthy figure in the cryptocurrency industry according to The Verge [2], and was alleged by the prosecution in a TechCrunch article to have committed fraud [1].",
+          "confidence": 1.0,
+          "seconds": 8.763434083433822,
+          "calls": 7,
+          "tokens": 5127
+        }
+      }
+    },
+    {
+      "id": 913,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Who is the individual under 30, once considered the richest in that age bracket, who has pleaded not guilty to fraud and conspiracy charges and is accused by the prosecution of committing fraud to achieve wealth, power, and influence, as reported by TechCrunch?",
+      "answer": "Sam Bankman-Fried",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "The individual is Sam Bankman-Fried, who has pleaded not guilty to charges of fraud and conspiracy [3], [8]. The prosecution accused him of knowingly committing fraud to achieve wealth, power, and influence [5], [10].",
+          "confidence": null,
+          "seconds": 1.0357803329825401,
+          "calls": 1,
+          "tokens": 1701
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "The individual is Sam Bankman-Fried (SBF) [1].",
+          "confidence": null,
+          "seconds": 1.813939250074327,
+          "calls": 2,
+          "tokens": 2391
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "The individual is Sam Bankman-Fried (SBF) [1].",
+          "confidence": 1.0,
+          "seconds": 2.664011126384139,
+          "calls": 3,
+          "tokens": 3091
+        }
+      }
+    },
+    {
+      "id": 796,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Which company, according to TechCrunch articles, invested billions to secure its status as the default search engine on various platforms and is also accused of harming news publishers' revenue streams through anticompetitive practices?",
+      "answer": "Google",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google spent billions of dollars (such as $26.3 billion in 2021) to secure its status as the default search engine across platforms [3], [6], and it has been accused by news publishers in a class action antitrust lawsuit of harming their bottom lines and ad revenue through anticompetitive practices [1].",
+          "confidence": null,
+          "seconds": 0.9426152922678739,
+          "calls": 1,
+          "tokens": 1611
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google invested billions of dollars (such as $26.3 billion in 2021) to secure its status as the default search engine across various platforms [2], [3], and is also accused by news publishers of anticompetitive practices that siphon off their content, readers, and ad revenue [1].",
+          "confidence": null,
+          "seconds": 3.6603777499403805,
+          "calls": 2,
+          "tokens": 2181
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google invested billions of dollars (such as $26.3 billion in 2021) to secure its status as the default search engine across various platforms [2], [3], and is also accused by news publishers of anticompetitive practices that siphon off their content, readers, and ad revenue [1].",
+          "confidence": 1.0,
+          "seconds": 4.705178999807686,
+          "calls": 3,
+          "tokens": 2862
+        }
+      }
+    },
+    {
+      "id": 728,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Who is the individual associated with FTX, who, according to reports from 'Cnbc | World Business News Leader', 'The Verge', 'TechCrunch', and another 'TechCrunch' article, planned to establish a board with experts for his company, struggled with managing the significant growth of his company alongside Alameda Research, was implicated in directing a $14 billion customer fund misappropriation, and is alleged by the prosecution to have committed fraud for personal gain?",
+      "answer": "Sam Bankman-Fried",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "The individual is Sam Bankman-Fried, who planned to establish a board with experts [4], struggled to manage the risk and financial discrepancies between FTX and Alameda Research [2], [5], is accused of misappropriating billions in customer funds [1], [3], [7], and is on trial for fraud and conspiracy [1], [3], [6], [9].",
+          "confidence": null,
+          "seconds": 1.4996696249581873,
+          "calls": 1,
+          "tokens": 1630
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "The individual associated with FTX is Sam Bankman-Fried (SBF), who planned to establish a board with experts [2], struggled to manage the significant growth and risks of FTX and Alameda Research [3], was implicated in using billions of dollars in misappropriated FTX customer deposits [4], and is facing trial for fraud [3], [4].",
+          "confidence": null,
+          "seconds": 1.7751031671650708,
+          "calls": 2,
+          "tokens": 2315
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "The individual associated with FTX is Sam Bankman-Fried (SBF), who planned to establish a board with experts [2], struggled to manage the significant growth and risks of FTX and Alameda Research [3], was implicated in using billions of dollars in misappropriated FTX customer deposits [4], and is facing trial for fraud [3], [4].",
+          "confidence": 0.6,
+          "seconds": 2.777852667029947,
+          "calls": 3,
+          "tokens": 3125
+        }
+      }
+    },
+    {
+      "id": 478,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Who is the individual that, before the FTX collapse, was seen as a trustworthy figure in the cryptocurrency industry, convinced a colleague from Jane Street to join his ventures, decided to use a substantial amount of customer funds to settle with a competitor, and is now facing allegations of fraud for personal gain according to reports from The Verge, Fortune, and TechCrunch?",
+      "answer": "Sam Bankman-Fried",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.9374062921851873,
+          "calls": 1,
+          "tokens": 1600
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.5935038337484,
+          "calls": 5,
+          "tokens": 5746
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.594174207886681,
+          "calls": 5,
+          "tokens": 5746
+        }
+      }
+    },
+    {
+      "id": 2356,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Which pop star, who is open about her relationship with a Chiefs TE and is unaffected by paparazzi attention, has a busy schedule with the Eras Tour and received a friendship bracelet with his number from her partner, as reported by 'The Independent - Life and Style' and 'CBSSports.com'?",
+      "answer": "Taylor Swift",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Taylor Swift",
+          "text": "Taylor Swift is open about her relationship with Chiefs tight end Travis Kelce, is unaffected by paparazzi attention [9], has a busy schedule with the Eras Tour [2], and received a friendship bracelet with his number from her partner [1].",
+          "confidence": null,
+          "seconds": 1.1912175409961492,
+          "calls": 1,
+          "tokens": 1703
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Taylor Swift",
+          "text": "Taylor Swift is open about her relationship with Chiefs tight end Travis Kelce and is unfazed by constant attention and paparazzi [2], [3], [4]. She has a busy schedule with the Eras Tour [2], [3] and Travis Kelce attempted to give her a friendship bracelet featuring his phone number [1], [2].",
+          "confidence": null,
+          "seconds": 5.73884595814161,
+          "calls": 2,
+          "tokens": 2450
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": 0.2,
+          "seconds": 16.28955612401478,
+          "calls": 7,
+          "tokens": 6547
+        }
+      }
+    },
+    {
+      "id": 331,
+      "split": "test",
+      "type": "inference_query",
+      "question": "What company is at the center of claims involving manipulation of search results to maximize ad revenue according to Megan Grey in 'The Age', ranking local search results based on relevance, distance, and prominence as reported by 'The Verge', and is accused by a news publisher in a class action antitrust suit covered by 'TechCrunch' for harming their bottom line through anticompetitive practices?",
+      "answer": "Google",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google is the company at the center of claims involving search result manipulation to maximize ad revenue according to Megan Grey in 'The Age' [1], [8], ranking local search results based on relevance, distance, and prominence as reported by 'The Verge' [10], and facing a class action antitrust suit from a news publisher covered by 'TechCrunch' for harming their bottom line through anticompetitive practices [2].",
+          "confidence": null,
+          "seconds": 1.4304893747903407,
+          "calls": 1,
+          "tokens": 1650
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google is the company at the center of claims regarding the manipulation of search results to maximize ad revenue as reported by Megan Gray in 'The Age' [2], ranking local search results by relevance, distance, and prominence as documented by 'The Verge' [3], and facing a class action antitrust suit from a news publisher for anticompetitive practices harming ad revenue according to 'TechCrunch' [1].",
+          "confidence": null,
+          "seconds": 1.9491177927702665,
+          "calls": 2,
+          "tokens": 2211
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google is the company at the center of claims regarding the manipulation of search results to maximize ad revenue as reported by Megan Gray in 'The Age' [2], ranking local search results by relevance, distance, and prominence as documented by 'The Verge' [3], and facing a class action antitrust suit from a news publisher for anticompetitive practices harming ad revenue according to 'TechCrunch' [1].",
+          "confidence": 1.0,
+          "seconds": 3.2297210430260748,
+          "calls": 3,
+          "tokens": 2901
+        }
+      }
+    },
+    {
+      "id": 2201,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Which celebrity, known for experiencing significant events away from media scrutiny, was recognized by 'The Independent - Life and Style' as Time's Person of the Year, has been rumored to be romantically linked with a Chiefs TE according to 'CBSSports.com', and was also spotted supporting at Arrowhead Stadium as reported by 'The Age'?",
+      "answer": "Taylor Swift",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Taylor Swift",
+          "text": "Taylor Swift, who was previously known for being notoriously private and experiencing significant events away from media scrutiny [7], was recognized by 'The Independent - Life and Style' as Time's Person of the Year [2], [7], has been romantically linked to Chiefs TE Travis Kelce according to 'CBSSports.com' [3], and was spotted supporting at Arrowhead Stadium as reported by 'The Age' [8].",
+          "confidence": null,
+          "seconds": 3.714341792045161,
+          "calls": 1,
+          "tokens": 1757
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Taylor Swift",
+          "text": "Taylor Swift, known for trying not to let the paparazzi get to her [5], was recognized by 'The Independent - Life and Style' as Time's Person of the Year [3], has been rumored to be romantically linked with a Chiefs TE according to 'CBSSports.com' [2], and was also spotted supporting at Arrowhead Stadium as reported by 'The Age' [4].",
+          "confidence": null,
+          "seconds": 1.6823967078235,
+          "calls": 2,
+          "tokens": 2640
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Taylor Swift",
+          "text": "Taylor Swift, known for trying not to let the paparazzi get to her [5], was recognized by 'The Independent - Life and Style' as Time's Person of the Year [3], has been rumored to be romantically linked with a Chiefs TE according to 'CBSSports.com' [2], and was also spotted supporting at Arrowhead Stadium as reported by 'The Age' [4].",
+          "confidence": 0.75,
+          "seconds": 2.7151302490383387,
+          "calls": 3,
+          "tokens": 3671
+        }
+      }
+    },
+    {
+      "id": 2373,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Which individual, discussed across articles from Fortune, The Verge, and TechCrunch, is at the center of a legal case where the jury must assess contrasting narratives of his actions, including allegations of using a front for secret access to customer funds and committing fraud for personal gain, while also claiming to have been overwhelmed by the growth of his business ventures?",
+      "answer": "Sam Bankman-Fried",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "The individual is Sam Bankman-Fried [1].",
+          "confidence": null,
+          "seconds": 1.9831699170172215,
+          "calls": 1,
+          "tokens": 1636
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "Sam Bankman-Fried is the individual at the center of the legal case [1].",
+          "confidence": null,
+          "seconds": 4.751100542023778,
+          "calls": 2,
+          "tokens": 1936
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "Sam Bankman-Fried is the individual at the center of the legal case [1].",
+          "confidence": 1.0,
+          "seconds": 5.378510751063004,
+          "calls": 3,
+          "tokens": 2212
+        }
+      }
+    },
+    {
+      "id": 1756,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Who is the individual that presented themselves as a trustworthy figure in the cryptocurrency industry, as reported by The Verge, but is also alleged by the prosecution in a TechCrunch article to have committed fraud, and according to The Verge, informed another trader about permissible withdrawals from an account tied to a now-collapsed company and also admitted to being aware of a financial discrepancy after a judge's intervention?",
+      "answer": "Sam Bankman-Fried",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.8650962491519749,
+          "calls": 1,
+          "tokens": 1610
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "Sam Bankman-Fried is presented as a trustworthy figure and cryptocurrency entrepreneur [1], is alleged by the prosecution to have committed fraud [3], told a trader that withdrawals from an account tied to Alameda were permissible as long as they were lower than FTX's total trading revenue [2], and is known as SBF [1].",
+          "confidence": null,
+          "seconds": 2.2296043338719755,
+          "calls": 2,
+          "tokens": 2290
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "Sam Bankman-Fried is presented as a trustworthy figure and cryptocurrency entrepreneur [1], is alleged by the prosecution to have committed fraud [3], told a trader that withdrawals from an account tied to Alameda were permissible as long as they were lower than FTX's total trading revenue [2], and is known as SBF [1].",
+          "confidence": 0.75,
+          "seconds": 6.794739415869117,
+          "calls": 3,
+          "tokens": 3018
+        }
+      }
+    },
+    {
+      "id": 288,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Which person, who has been open about her relationship with Travis Kelce and was spotted at Arrowhead Stadium, has a tour booked for the next year and has stated that paparazzi attention does not affect her, as reported by 'The Independent - Life and Style' and 'The Age'?",
+      "answer": "Taylor Swift",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Taylor Swift",
+          "text": "Taylor Swift has been open about her relationship with Travis Kelce [3], was spotted at Arrowhead Stadium [4], has the Eras Tour [6], and has stated that paparazzi and constant attention won't stop her from living her life [2], [9].",
+          "confidence": null,
+          "seconds": 1.0547567917965353,
+          "calls": 1,
+          "tokens": 1735
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Taylor Swift",
+          "text": "Taylor Swift has been open about her relationship with Travis Kelce, was spotted at Arrowhead Stadium [2], [3], and has stated that paparazzi attention does not affect her [1], [4].",
+          "confidence": null,
+          "seconds": 8.792414918076247,
+          "calls": 2,
+          "tokens": 2447
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Taylor Swift",
+          "text": "Taylor Swift has been open about her relationship with Travis Kelce, was spotted at Arrowhead Stadium [2], [3], and has stated that paparazzi attention does not affect her [1], [4].",
+          "confidence": 1.0,
+          "seconds": 12.704025167040527,
+          "calls": 3,
+          "tokens": 3235
+        }
+      }
+    },
+    {
+      "id": 1907,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Which company, featured in multiple TechCrunch articles, has both invested in new hardware developments during an annual event and has been involved in antitrust actions for securing default search engine positions and affecting news publishers' revenues through its practices?",
+      "answer": "Google",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google has been featured in multiple TechCrunch articles, invested in new hardware developments during its annual event (such as the Pixel 8) [8], and has been involved in antitrust actions for securing default search engine positions and affecting news publishers' revenues through its practices [1], [2], [4], [6].",
+          "confidence": null,
+          "seconds": 4.058445874135941,
+          "calls": 1,
+          "tokens": 1609
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google is featured in multiple TechCrunch articles, has invested in new hardware developments during its annual event [6], and has been involved in antitrust actions for securing default search engine positions [2, 3, 5] and affecting news publishers' revenues through its practices [1].",
+          "confidence": null,
+          "seconds": 5.202156916959211,
+          "calls": 2,
+          "tokens": 2603
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google is featured in multiple TechCrunch articles, has invested in new hardware developments during its annual event [6], and has been involved in antitrust actions for securing default search engine positions [2, 3, 5] and affecting news publishers' revenues through its practices [1].",
+          "confidence": 1.0,
+          "seconds": 7.412154875230044,
+          "calls": 3,
+          "tokens": 3730
+        }
+      }
+    },
+    {
+      "id": 1395,
+      "split": "test",
+      "type": "inference_query",
+      "question": "What are the entities that not only provide introductory incentives to attract users but also modify their betting options for events and player awards based on news and public sentiment, as reported by the Sporting News?",
+      "answer": "Sportsbooks",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.563822915777564,
+          "calls": 1,
+          "tokens": 1554
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 7.440658416599035,
+          "calls": 3,
+          "tokens": 3317
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 7.440713832853362,
+          "calls": 3,
+          "tokens": 3317
+        }
+      }
+    },
+    {
+      "id": 97,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Which company, according to articles from TechCrunch and The Age, has not only invested billions to remain the default search engine on various devices but is also accused of manipulating search results for ad revenue and harming news publishers' revenues through anticompetitive practices?",
+      "answer": "Google",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google has spent billions (such as $26.3 billion in 2021) to remain the default search engine across platforms [3], [10]. It is accused of manipulating search queries for maximum ad revenue [2], [5], and harming news publishers' revenues through anticompetitive practices [1].",
+          "confidence": null,
+          "seconds": 2.2665197090245783,
+          "calls": 1,
+          "tokens": 1639
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google has spent billions (such as $26.3 billion in 2021) to be the default search engine across various platforms [3, 5], and is accused by news publishers of harming their revenues through anticompetitive practices [1], as well as manipulating search queries for ad revenue [2, 4].",
+          "confidence": null,
+          "seconds": 7.295993749983609,
+          "calls": 2,
+          "tokens": 2510
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google has spent billions (such as $26.3 billion in 2021) to be the default search engine across various platforms [3, 5], and is accused by news publishers of harming their revenues through anticompetitive practices [1], as well as manipulating search queries for ad revenue [2, 4].",
+          "confidence": 1.0,
+          "seconds": 12.540234707994387,
+          "calls": 3,
+          "tokens": 3488
+        }
+      }
+    },
+    {
+      "id": 88,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Who is the individual under 30, once considered the richest in that age group according to TechCrunch, who is now facing a criminal trial on charges including fraud and conspiracy, and has pleaded not guilty, with allegations of using fraudulent means for gaining wealth, power, and influence?",
+      "answer": "Sam Bankman-Fried",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.513154499931261,
+          "calls": 1,
+          "tokens": 1681
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 20.72399633261375,
+          "calls": 5,
+          "tokens": 5501
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 20.724106999812648,
+          "calls": 5,
+          "tokens": 5501
+        }
+      }
+    },
+    {
+      "id": 305,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Which company, known for creating a Prime-themed sale day according to Wired, also offers a two-pack of USB-C-to-USB-C cables for purchase as reported by Polygon, has a dominant position in the e-reader space with its Kindle lineup as mentioned by The Verge, and is considered a life-changing opportunity for sellers by Cnbc | World Business News Leader?",
+      "answer": "Amazon",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.7340750829316676,
+          "calls": 1,
+          "tokens": 1726
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.8454166238661855,
+          "calls": 3,
+          "tokens": 3488
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.846289541106671,
+          "calls": 3,
+          "tokens": 3488
+        }
+      }
+    },
+    {
+      "id": 711,
+      "split": "test",
+      "type": "inference_query",
+      "question": "Which company, known for ranking local search results based on relevance, distance, and prominence, is also involved in legal disputes concerning the distribution of Android apps and the operation of app stores, and is accused of harming news publishers' revenue and content through anticompetitive practices, as reported by The Verge and TechCrunch?",
+      "answer": "Google",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google is known for ranking local search results based on relevance, distance, and prominence [3], is involved in legal disputes concerning the distribution of Android apps and app stores such as Google Play [4, 5], and has been accused by news publishers of harming their revenue and content through anticompetitive practices [1], as reported by The Verge [3, 5, 6] and TechCrunch [1, 2, 4, 8, 9, 10].",
+          "confidence": null,
+          "seconds": 1.3965121670626104,
+          "calls": 1,
+          "tokens": 1576
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google is known for ranking local search results based on relevance, distance, and prominence [2], and is involved in legal disputes and anticompetitive accusations regarding news publishers' revenue and content as reported by TechCrunch [1].",
+          "confidence": null,
+          "seconds": 2.3223592101130635,
+          "calls": 2,
+          "tokens": 1924
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google is known for ranking local search results based on relevance, distance, and prominence [2], and is involved in legal disputes and anticompetitive accusations regarding news publishers' revenue and content as reported by TechCrunch [1].",
+          "confidence": 1.0,
+          "seconds": 3.0055690431036055,
+          "calls": 3,
+          "tokens": 2384
+        }
+      }
+    },
+    {
+      "id": 1715,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does 'The Roar | Sports Writers Blog' suggest that 'The All Blacks' motivation for playing is more self-centered compared to the Springboks, while also indicating that 'The All Blacks' had a specific in-game failure to release on their goal line, and acknowledging 'The All Blacks' previous losses to Argentina, or are the motivations, in-game actions, and historical outcomes described differently for 'The All Blacks' in each article?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, 'The Roar | Sports Writers Blog' suggests that the All Blacks are playing for themselves as much as anyone, while the Springboks play for their country [1], [2]. It also indicates that Savea was pinged for not releasing on their goal line [8], and acknowledges previous losses or series losses including to Ireland [4], [7] and a first-up loss to France [3], though it mentions stunning wins over Argentina in the knockout stages rather than previous losses to them [7].",
+          "confidence": null,
+          "seconds": 0.9231879999861121,
+          "calls": 1,
+          "tokens": 1839
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "'The Roar | Sports Writers Blog' suggests that the All Blacks are playing for themselves as much as anyone and for their departing generation, contrasting with the Springboks who play for their country [1]. It also indicates an in-game action where Savea was penalized for not releasing on the goal line [2]. However, the documents provided do not mention the All Blacks' previous losses to Argentina.",
+          "confidence": null,
+          "seconds": 9.095940375933424,
+          "calls": 2,
+          "tokens": 2281
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "'The Roar | Sports Writers Blog' suggests that the All Blacks are playing for themselves as much as anyone and for their departing generation, contrasting with the Springboks who play for their country [1]. It also indicates an in-game action where Savea was penalized for not releasing on the goal line [2]. However, the documents provided do not mention the All Blacks' previous losses to Argentina.",
+          "confidence": 1.0,
+          "seconds": 13.154530542902648,
+          "calls": 3,
+          "tokens": 2854
+        }
+      }
+    },
+    {
+      "id": 566,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does the TechCrunch article suggest that Meta is maintaining the same approach to content moderation in response to the Israel-Hamas war compared to Elon Musk's approach to content moderation on his platforms following Hamas attacks, as reported by TechCrunch?",
+      "answer": "no",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.446223082952201,
+          "calls": 1,
+          "tokens": 1491
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "No",
+          "text": "No, the TechCrunch articles indicate that Meta made changes and implemented specific steps in response to the Israel-Hamas war, such as a temporary expansion of violence policies, prioritizing livestreaming checks, and adjusting recommendation systems [1, 5, 8]. In contrast, Elon Musk's platform X saw its internal response capabilities drastically pared back due to major layoffs following his takeover, and X faced EU warnings and investigations over handling illegal content and disinformation [2, 3, 4, 5].",
+          "confidence": null,
+          "seconds": 14.41887112450786,
+          "calls": 5,
+          "tokens": 5458
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "No",
+          "text": "No, the TechCrunch articles indicate that Meta made changes and implemented specific steps in response to the Israel-Hamas war, such as a temporary expansion of violence policies, prioritizing livestreaming checks, and adjusting recommendation systems [1, 5, 8]. In contrast, Elon Musk's platform X saw its internal response capabilities drastically pared back due to major layoffs following his takeover, and X faced EU warnings and investigations over handling illegal content and disinformation [2, 3, 4, 5].",
+          "confidence": 1.0,
+          "seconds": 16.02116562356241,
+          "calls": 6,
+          "tokens": 6819
+        }
+      }
+    },
+    {
+      "id": 2163,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does the 'Sporting News' article suggest that the 'New Jersey Devils' have experienced a change in performance outlook due to a player's injury, while the 'Essentially Sports' article indicates that 'Denny Hamlin' remained in championship contention despite an injury?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the Sporting News article suggests that the New Jersey Devils' performance outlook changed after losing center Jack Hughes to an injury [1], while the Essentially Sports article indicates that Denny Hamlin stayed in contention for the championship despite a shoulder injury [3].",
+          "confidence": null,
+          "seconds": 4.709402042208239,
+          "calls": 1,
+          "tokens": 1697
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the Sporting News article states that the performance outlook for the New Jersey Devils changed after losing superstar center Hughes to injury [1]. Additionally, the Essentially Sports article indicates that Denny Hamlin stayed in contention for the championship despite a shoulder injury [2].",
+          "confidence": null,
+          "seconds": 2.137597789755091,
+          "calls": 2,
+          "tokens": 2131
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the Sporting News article states that the performance outlook for the New Jersey Devils changed after losing superstar center Hughes to injury [1]. Additionally, the Essentially Sports article indicates that Denny Hamlin stayed in contention for the championship despite a shoulder injury [2].",
+          "confidence": 1.0,
+          "seconds": 2.7753719987813383,
+          "calls": 3,
+          "tokens": 2631
+        }
+      }
+    },
+    {
+      "id": 1983,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does 'The Sydney Morning Herald' suggest that the spending by US consumers is a significant factor in preventing the US economy from entering a recession, while also indicating that a slowdown in the US economy could prevent a recession, or do these claims align in their assessment of what is preventing a recession in the US economy?",
+      "answer": "Align",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "They align",
+          "text": "The Sydney Morning Herald indicates that strong spending by US households and consumers has been a key driver or bulwark keeping the US economy out of a recession [1], [2]. At the same time, it notes that Wall Street is hopeful the US economy is slowing from its recent hot pace by \"just the right amount\" to avoid a recession, as too much strength would fuel inflation while too little would mean a recession [3]. Therefore, these claims align in recognizing consumer spending growth as a driver keeping the economy out of a recession while also monitoring the pace of economic slowdown [1], [3].",
+          "confidence": null,
+          "seconds": 1.2647689157165587,
+          "calls": 1,
+          "tokens": 1679
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 12.014271876076236,
+          "calls": 5,
+          "tokens": 4475
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 12.013516542036086,
+          "calls": 5,
+          "tokens": 4475
+        }
+      }
+    },
+    {
+      "id": 2107,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does the article from Essentially Sports discussing NFL controversies mention a broader range of issues compared to the Essentially Sports article on Denny Hamlin, which focuses on the controversies and criticism surrounding a single NASCAR driver?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.3221851671114564,
+          "calls": 1,
+          "tokens": 1646
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the Essentially Sports article discussing NFL controversies mentions a broader range of issues, referencing scandals such as Deflategate and Bountygate as well as accusations of the NFL intimidating scientists regarding CTE [3], compared to the articles on Denny Hamlin, which focus on the criticism and controversy surrounding a single NASCAR driver [1], [2].",
+          "confidence": null,
+          "seconds": 10.560763331828639,
+          "calls": 4,
+          "tokens": 3961
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the Essentially Sports article discussing NFL controversies mentions a broader range of issues, referencing scandals such as Deflategate and Bountygate as well as accusations of the NFL intimidating scientists regarding CTE [3], compared to the articles on Denny Hamlin, which focus on the criticism and controversy surrounding a single NASCAR driver [1], [2].",
+          "confidence": 1.0,
+          "seconds": 11.515346207888797,
+          "calls": 5,
+          "tokens": 4655
+        }
+      }
+    },
+    {
+      "id": 1672,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does the TechCrunch article claim that Sam Bankman-Fried directed Caroline Ellison to use customer funds for debt repayment, while the Fortune article focuses on Sam Bankman-Fried's persuasion of Adam Yedidia to join his ventures, and does the second TechCrunch article allege that Sam Bankman-Fried's motivation for committing fraud was personal gain?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.8063328319694847,
+          "calls": 1,
+          "tokens": 1672
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 6.663196833105758,
+          "calls": 4,
+          "tokens": 3714
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 6.663500375114381,
+          "calls": 4,
+          "tokens": 3714
+        }
+      }
+    },
+    {
+      "id": 1252,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Did 'The Verge' article suggest that Sam Bankman-Fried set withdrawal permissions based on FTX's customer satisfaction scores, while 'Fortune' and 'TechCrunch' articles focus on the jury's determination of his truthfulness and allegations of committing fraud for personal gain, respectively, without mentioning specific operational practices like withdrawal permissions?",
+      "answer": "no",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.8657254988793284,
+          "calls": 1,
+          "tokens": 1609
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.5875889568123966,
+          "calls": 3,
+          "tokens": 3275
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.586835289839655,
+          "calls": 3,
+          "tokens": 3275
+        }
+      }
+    },
+    {
+      "id": 638,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does the article from The Age suggest a different public perception of Google's behavior compared to the TechCrunch articles' portrayal of Google's actions and their impact on the market and news publishers?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "wrong",
+          "status": "answered",
+          "short_answer": "",
+          "text": "The documents do not provide enough information to suggest whether the article from The Age presents a different public perception of Google's behavior compared to the TechCrunch articles, as the provided excerpts from The Age question whether Google uses its ubiquity to squeeze users for money at the expense of product quality [1] and discuss its market dominance and legal battles [4], while the TechCrunch articles report on an antitrust lawsuit accusing Google of anticompetitive behavior, siphoning content and ad revenue, and harming news publishers' bottom lines through AI technologies [2, 10].",
+          "confidence": null,
+          "seconds": 4.263381749857217,
+          "calls": 1,
+          "tokens": 1644
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.15781820914708,
+          "calls": 4,
+          "tokens": 4403
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.15834229090251,
+          "calls": 4,
+          "tokens": 4403
+        }
+      }
+    },
+    {
+      "id": 1353,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Do the articles from CBSSports.com and both articles from Sporting News agree on the amount of the welcome bonus offered by Caesars Sportsbook to new sign-ups, with all mentioning up to $2000, or do they report different amounts?",
+      "answer": "no",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.9848402917850763,
+          "calls": 1,
+          "tokens": 1826
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 7.577483874047175,
+          "calls": 3,
+          "tokens": 3802
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 7.577343706740066,
+          "calls": 3,
+          "tokens": 3802
+        }
+      }
+    },
+    {
+      "id": 1802,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does the TechCrunch article on GPT-4 suggest a different level of susceptibility to producing toxic text compared to other large language models, while the TechCrunch article on the European Commission's probe into Elon Musk’s X focuses on concerns about illegal content and disinformation in a different context?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.763532874872908,
+          "calls": 1,
+          "tokens": 1518
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the TechCrunch article on GPT-4 suggests it can be more easily prompted than other large language models to produce toxic and biased text because it is more likely to follow the instructions of jailbreaking prompts [2]. Meanwhile, the TechCrunch article on the European Commission's probe into Elon Musk’s X focuses on concerns about the platform failing to tackle illegal content and the spread of disinformation following the Hamas attacks [1].",
+          "confidence": null,
+          "seconds": 5.987294708611444,
+          "calls": 5,
+          "tokens": 4227
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the TechCrunch article on GPT-4 suggests it can be more easily prompted than other large language models to produce toxic and biased text because it is more likely to follow the instructions of jailbreaking prompts [2]. Meanwhile, the TechCrunch article on the European Commission's probe into Elon Musk’s X focuses on concerns about the platform failing to tackle illegal content and the spread of disinformation following the Hamas attacks [1].",
+          "confidence": 1.0,
+          "seconds": 8.3220534180291,
+          "calls": 6,
+          "tokens": 4773
+        }
+      }
+    },
+    {
+      "id": 851,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does the 'Sporting News' article suggest that the Seattle Seahawks are currently on a losing streak, in contrast to the 'Essentially Sports' article which discusses the Houston Astros having had a successful streak prior to their controversy?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the Sporting News articles indicate that the Seattle Seahawks are on a losing streak (losing four straight) [2], [3], [6], while the Essentially Sports article discusses the Houston Astros' success, such as being in their seventh straight postseason [5].",
+          "confidence": null,
+          "seconds": 1.1167404158040881,
+          "calls": 1,
+          "tokens": 1749
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.462241916451603,
+          "calls": 5,
+          "tokens": 4856
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.46395695884712,
+          "calls": 5,
+          "tokens": 4856
+        }
+      }
+    },
+    {
+      "id": 2472,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does the article from The Verge suggest that Google's deals with companies to be the default search engine are without valid alternatives, while the TechCrunch article quantifies Google's spending on these deals at $26.3 billion in 2021, indicating a significant investment to maintain this status?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, an article from The Verge states that Apple defended its Google Search deal by noting that \"there wasn’t a valid alternative to Google at the time\" [6], while TechCrunch reports that Google spent $26.3 billion in 2021 to be the default search engine across platforms [1].",
+          "confidence": null,
+          "seconds": 0.8720699590630829,
+          "calls": 1,
+          "tokens": 1673
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the TechCrunch article indicates that Google spent $26.3 billion in 2021 to maintain its status as the default search engine [1], while the article from The Verge notes that Apple defended the Google Search deal by stating there was no valid alternative [2].",
+          "confidence": null,
+          "seconds": 2.404578291112557,
+          "calls": 2,
+          "tokens": 2095
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the TechCrunch article indicates that Google spent $26.3 billion in 2021 to maintain its status as the default search engine [1], while the article from The Verge notes that Apple defended the Google Search deal by stating there was no valid alternative [2].",
+          "confidence": 1.0,
+          "seconds": 3.1800499150995165,
+          "calls": 3,
+          "tokens": 2599
+        }
+      }
+    },
+    {
+      "id": 27,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does the TechCrunch article suggest that Amazon's large language model (LLM) is not trained on kids' responses, while The Age article raises concerns about TikTok's pixel collecting data without consent?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the TechCrunch article notes that Amazon is not training its large language model (LLM) on kids' answers [1], while The Age article highlights that the extent of data collected by TikTok's pixel without user consent has raised concerns among Australian marketers [3].",
+          "confidence": null,
+          "seconds": 0.955365083180368,
+          "calls": 1,
+          "tokens": 1595
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the TechCrunch article states that Amazon is not training its large language model (LLM) on kids' answers [1], and The Age article notes that the extent of data collected by TikTok's pixel without user consent has caused concern among Australian marketers [2].",
+          "confidence": null,
+          "seconds": 1.6249069590121508,
+          "calls": 2,
+          "tokens": 1977
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the TechCrunch article states that Amazon is not training its large language model (LLM) on kids' answers [1], and The Age article notes that the extent of data collected by TikTok's pixel without user consent has caused concern among Australian marketers [2].",
+          "confidence": 1.0,
+          "seconds": 3.053679583594203,
+          "calls": 3,
+          "tokens": 2439
+        }
+      }
+    },
+    {
+      "id": 2305,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Did the report from Cnbc | World Business News Leader on \"Nike's Latin America and Asia Pacific unit\" and the article from Fortune on the \"U.S. home sales price\" both report an increase in their respective financial figures?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.421453167218715,
+          "calls": 1,
+          "tokens": 1778
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, both reports showed increases in their respective figures. Nike's Latin America and Asia Pacific unit saw sales come in 2% higher at $1.57 billion [1], and U.S. existing-home sales prices saw a 5% increase [2].",
+          "confidence": null,
+          "seconds": 5.616665417794138,
+          "calls": 5,
+          "tokens": 4461
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, both reports showed increases in their respective figures. Nike's Latin America and Asia Pacific unit saw sales come in 2% higher at $1.57 billion [1], and U.S. existing-home sales prices saw a 5% increase [2].",
+          "confidence": 1.0,
+          "seconds": 6.561620500870049,
+          "calls": 6,
+          "tokens": 5000
+        }
+      }
+    },
+    {
+      "id": 2466,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does the Polygon article suggest that \"Video games in 2023\" have remained largely the same in terms of innovation and vibrancy compared to previous years, while the BBC News - Technology article, through Sophie's perspective, focuses on the change in accessibility of video games for everyone?",
+      "answer": "no",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.0079440001863986,
+          "calls": 1,
+          "tokens": 1598
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.33163204183802,
+          "calls": 5,
+          "tokens": 3824
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.331838249694556,
+          "calls": 5,
+          "tokens": 3824
+        }
+      }
+    },
+    {
+      "id": 444,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does the article from The Verge claim that the Google Nest Thermostat's compatibility with smart home platforms is due to a specific standard, whereas the Engadget article does not attribute the EP-133 K.O. II 64MB Sampler Composer's compatibility with Android phones to any particular standard?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.915096458978951,
+          "calls": 1,
+          "tokens": 1742
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.352044583996758,
+          "calls": 5,
+          "tokens": 4351
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.3507659586612135,
+          "calls": 5,
+          "tokens": 4351
+        }
+      }
+    },
+    {
+      "id": 2096,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does the article from Fortune suggest that the Federal Reserve's interest rate hikes are a response to past conditions, such as booming home prices, while The Sydney Morning Herald article indicates that the Federal Reserve's future interest rate decisions will be based on incoming economic data?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.184217543108389,
+          "calls": 1,
+          "tokens": 1578
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.75569237372838,
+          "calls": 5,
+          "tokens": 3950
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.756169458851218,
+          "calls": 5,
+          "tokens": 3950
+        }
+      }
+    },
+    {
+      "id": 1259,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does the article from Wired suggest that Sony headphones offer the best value in their class during the Walmart Cyber Monday Deals, while the article from Music Business Worldwide indicates that Artists are seeking deals that offer more control and better economics, or do both articles suggest a common trend in seeking value and control in their respective fields?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.7714062090963125,
+          "calls": 1,
+          "tokens": 1598
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.248093375470489,
+          "calls": 5,
+          "tokens": 3947
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.249442541738972,
+          "calls": 5,
+          "tokens": 3947
+        }
+      }
+    },
+    {
+      "id": 1022,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does \"The Independent - Life and Style\" article on Jada Pinkett Smith and Will Smith's marriage suggest a different level of commitment to avoiding divorce compared to the stance on divorce expressed in a separate \"The Independent - Life and Style\" article discussing Will Smith and Jada Pinkett Smith's marriage?",
+      "answer": "No",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.9910670421086252,
+          "calls": 1,
+          "tokens": 1729
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.418217084836215,
+          "calls": 3,
+          "tokens": 3562
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.41732987575233,
+          "calls": 3,
+          "tokens": 3562
+        }
+      }
+    },
+    {
+      "id": 439,
+      "split": "test",
+      "type": "comparison_query",
+      "question": "Does the 'Fortune' article suggest that Sam Bankman-Fried's actions regarding the management of FTX and customer funds at Alameda Research were based on deceit and misuse, similarly to the allegations of fraud for personal gain mentioned in the 'TechCrunch' article?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.9377679179888219,
+          "calls": 1,
+          "tokens": 1533
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.5493959579616785,
+          "calls": 3,
+          "tokens": 3159
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.5489852498285472,
+          "calls": 3,
+          "tokens": 3159
+        }
+      }
+    },
+    {
+      "id": 451,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Between the Sporting News report on Lionel Messi's participation with Inter Miami published on October 7, 2023, and the Sporting News report on Lionel Messi's influence on Argentina's forward line published on October 12, 2023, was there no change in the focus of Messi's involvement from club performance to international team mentorship?",
+      "answer": "no",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "No",
+          "text": "Yes, there was a change in focus between the October 7, 2023 report on Inter Miami and the October 12, 2023 report on Argentina's World Cup qualifying match, shifting from his club performance and injury status with Inter Miami [2], [3] to his deployment and fitness for the Argentina national team [1], [7].",
+          "confidence": null,
+          "seconds": 1.10802112496458,
+          "calls": 1,
+          "tokens": 1874
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 7.7271393751725554,
+          "calls": 5,
+          "tokens": 4796
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 7.726997124962509,
+          "calls": 5,
+          "tokens": 4796
+        }
+      }
+    },
+    {
+      "id": 1739,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Has the focus of holiday-related reporting remained solely on products like Govee's colorful LED light strips featured by 'The Verge' before Halloween without including relationship advice such as the introduction of a significant other to family during the holidays featured by 'The Independent - Life and Style'?",
+      "answer": "no",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "No",
+          "text": "No, the focus of holiday-related reporting has not remained solely on products like Govee's LED light strips [1], [2], as outlets such as 'The Independent - Life and Style' have also included relationship advice regarding topics like introducing a significant other to family during the holidays [4], [6].",
+          "confidence": null,
+          "seconds": 2.2410784161183983,
+          "calls": 1,
+          "tokens": 1788
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "No",
+          "text": "No, the focus of holiday-related reporting has not remained solely on products like Govee's LED light strips [1], [2], [3], [6], as other outlets like 'The Independent - Life and Style' have included relationship advice regarding the introduction of a significant other to family during the holidays [4], [5].",
+          "confidence": null,
+          "seconds": 4.783506876323372,
+          "calls": 2,
+          "tokens": 2914
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "No",
+          "text": "No, the focus of holiday-related reporting has not remained solely on products like Govee's LED light strips [1], [2], [3], [6], as other outlets like 'The Independent - Life and Style' have included relationship advice regarding the introduction of a significant other to family during the holidays [4], [5].",
+          "confidence": 1.0,
+          "seconds": 8.760829168139026,
+          "calls": 3,
+          "tokens": 4120
+        }
+      }
+    },
+    {
+      "id": 476,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Between the article published by Sporting News on 2023-10-02 and the one on 2023-11-06, has the explanation of what bettors can place prop bets on remained consistent or inconsistent?",
+      "answer": "Consistent",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.2050826239865273,
+          "calls": 1,
+          "tokens": 1645
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.292298416839913,
+          "calls": 4,
+          "tokens": 3775
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.292040458880365,
+          "calls": 4,
+          "tokens": 3775
+        }
+      }
+    },
+    {
+      "id": 1660,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Did Mashable report on the Echelon Connect Sport being on sale for over $400 off during Black Friday before Fortune mentioned that Delta SkyMiles® Gold Business American Express Card cardholders receive a 20% statement credit on eligible in-flight purchases with Delta?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.1212348330300301,
+          "calls": 1,
+          "tokens": 1786
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.924468957120553,
+          "calls": 4,
+          "tokens": 3703
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.924302958184853,
+          "calls": 4,
+          "tokens": 3703
+        }
+      }
+    },
+    {
+      "id": 1590,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Did TechCrunch change its portrayal of Sam Bankman-Fried's actions in its October 7, 2023, article alleging his knowing commitment of fraud, despite the report from Fortune on October 4, 2023, which described the success of FTX as being built on lies, and the subsequent report from TechCrunch on October 6, 2023, detailing Caroline Ellison taking $14 billion from customers under Sam Bankman-Fried's instruction?",
+      "answer": "no",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.247229749104008,
+          "calls": 1,
+          "tokens": 1720
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 17.683020165888593,
+          "calls": 5,
+          "tokens": 4417
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 17.683366789016873,
+          "calls": 5,
+          "tokens": 4417
+        }
+      }
+    },
+    {
+      "id": 1230,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Has the advice provided by Sporting News to bettors regarding the evaluation of betting opportunities and offers remained consistent after the report on \"FanDuel 'Prop Stars' Picks\" published on September 28, 2023, and the report on \"Best sportsbook bonus offers for NFL Monday Night Football\" published on December 18, 2023?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.2890062499791384,
+          "calls": 1,
+          "tokens": 1865
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 9.233887251233682,
+          "calls": 3,
+          "tokens": 3744
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 9.233922709245235,
+          "calls": 3,
+          "tokens": 3744
+        }
+      }
+    },
+    {
+      "id": 214,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Between the report from 'The Guardian' on October 6th featuring Thomas Ramos and the article from 'Sport Grill' on October 31st highlighting Tessa Wullaert, which news source detailed a successful penalty in a European football match?",
+      "answer": "Both",
+      "systems": {
+        "plain": {
+          "outcome": "wrong",
+          "status": "answered",
+          "short_answer": "Sport Grill",
+          "text": "The article from 'Sport Grill' on October 31st detailed a successful penalty in a European football match, where Tessa Wullaert fired in an 85th-minute winning penalty for Belgium against England in the UEFA Women's Nations League [1], [5]. (Note: The Guardian report on October 6th featuring Thomas Ramos [2] was a rugby union match, not European football/soccer).",
+          "confidence": null,
+          "seconds": 4.588254248956218,
+          "calls": 1,
+          "tokens": 1742
+        },
+        "crag": {
+          "outcome": "wrong",
+          "status": "answered",
+          "short_answer": "Sport Grill",
+          "text": "The article from 'Sport Grill' on October 31st detailed a successful penalty scored by Tessa Wullaert in a European football match (UEFA Women's Nations League) [1], [2].",
+          "confidence": null,
+          "seconds": 3.0152783340308815,
+          "calls": 2,
+          "tokens": 2138
+        },
+        "crag_trust": {
+          "outcome": "wrong",
+          "status": "answered",
+          "short_answer": "Sport Grill",
+          "text": "The article from 'Sport Grill' on October 31st detailed a successful penalty scored by Tessa Wullaert in a European football match (UEFA Women's Nations League) [1], [2].",
+          "confidence": 1.0,
+          "seconds": 7.590550709050149,
+          "calls": 3,
+          "tokens": 2618
+        }
+      }
+    },
+    {
+      "id": 2059,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Has the status of Richelle Cranston's AFLW career as reported by 'The Age' changed between the article published on 2023-10-20 and the one on 2023-11-03?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, her status changed. In the article published on 2023-10-20, Richelle Cranston was managing stage five chronic kidney disease while still playing [1]. By the article published on 2023-11-03, she had to hang up her boots and announce her retirement because she needs to start kidney dialysis in January [2], [3].",
+          "confidence": null,
+          "seconds": 2.317026708042249,
+          "calls": 1,
+          "tokens": 1856
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the status of Richelle Cranston's AFLW career changed. In the October 20, 2023 article, she was documented as managing her chronic kidney disease while continuing to play [1]. By the November 3, 2023 article, it was reported that she was hanging up the boots, starting kidney dialysis in January, and had announced her retirement [2, 3].",
+          "confidence": null,
+          "seconds": 2.337511750869453,
+          "calls": 2,
+          "tokens": 2424
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the status of Richelle Cranston's AFLW career changed. In the October 20, 2023 article, she was documented as managing her chronic kidney disease while continuing to play [1]. By the November 3, 2023 article, it was reported that she was hanging up the boots, starting kidney dialysis in January, and had announced her retirement [2, 3].",
+          "confidence": 1.0,
+          "seconds": 5.873260708991438,
+          "calls": 3,
+          "tokens": 3148
+        }
+      }
+    },
+    {
+      "id": 2431,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "After Sporting News reported on Liam Paro's ranking slip to 11th due to inactivity on November 30, 2023, did The Roar | Sports Writers Blog indicate a similar decline in ranking for Andy Murray in their December 19, 2023, article, consistent or inconsistent with Paro's situation as reported by Sporting News?",
+      "answer": "Consistent",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.121040998958051,
+          "calls": 1,
+          "tokens": 1927
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.699751709122211,
+          "calls": 4,
+          "tokens": 4145
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.699686041334644,
+          "calls": 4,
+          "tokens": 4145
+        }
+      }
+    },
+    {
+      "id": 610,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "After the Polygon report on the Steam Deck OLED improvements published at 18:00:00 on November 9, 2023, and the Engadget review of the Steam Deck OLED published at 18:00:38 on the same day, was there agreement between the two sources regarding the availability of the new iteration of the Steam Deck from Valve?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, both sources were in agreement, as Engadget reported that the Steam Deck OLED will go on sale on November 16th [9] and Polygon reported that it will be available Nov. 16 to purchase through the Steam storefront [10].",
+          "confidence": null,
+          "seconds": 1.0504412918817252,
+          "calls": 1,
+          "tokens": 1634
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, both sources agreed that the Steam Deck OLED will be available on November 16 [1, 2].",
+          "confidence": null,
+          "seconds": 4.203944499837235,
+          "calls": 2,
+          "tokens": 2043
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, both sources agreed that the Steam Deck OLED will be available on November 16 [1, 2].",
+          "confidence": 1.0,
+          "seconds": 8.47252274909988,
+          "calls": 3,
+          "tokens": 2453
+        }
+      }
+    },
+    {
+      "id": 1727,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Did TechCrunch report on Flipboard's integration of the ActivityPub protocol after The Verge discussed the structure of the ActivityPub protocol in social media contexts?",
+      "answer": "no",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.081805458990857,
+          "calls": 1,
+          "tokens": 1540
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 16.64949333318509,
+          "calls": 5,
+          "tokens": 3935
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 16.64982945797965,
+          "calls": 5,
+          "tokens": 3935
+        }
+      }
+    },
+    {
+      "id": 380,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Has the portrayal of Google's market practices in reports by The Age after October 22, 2023, remained consistent with the depiction in The Verge's coverage of the Epic v. Google case, and with TechCrunch's report on the class action antitrust suit filed against Google?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.351445876061916,
+          "calls": 1,
+          "tokens": 1580
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.756869833683595,
+          "calls": 3,
+          "tokens": 3208
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.756334874778986,
+          "calls": 3,
+          "tokens": 3208
+        }
+      }
+    },
+    {
+      "id": 2490,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Is the reporting on the operating hours of Starbucks stores on Thanksgiving by 'The Independent - Life and Style' after November 6, 2023, consistent with the information provided about the date of Thanksgiving in 2023 in a later article by the same source?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.8053804996889085,
+          "calls": 1,
+          "tokens": 1588
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.149282667087391,
+          "calls": 5,
+          "tokens": 4243
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.149143500020728,
+          "calls": 5,
+          "tokens": 4243
+        }
+      }
+    },
+    {
+      "id": 1359,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "After the TechCrunch report on November 18, 2023, suggesting that Sam Altman was being fully truthful with the board, and the Fortune article on the same day stating that Sam Altman and the ex-chairman were shocked and saddened by the board's actions, was the reporting from TechCrunch later on November 18, 2023, about Sam Altman's plans consistent with the earlier reports from TechCrunch and Fortune?",
+      "answer": "no",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.4879556661471725,
+          "calls": 1,
+          "tokens": 1679
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.325997959123924,
+          "calls": 3,
+          "tokens": 3439
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.327218251070008,
+          "calls": 3,
+          "tokens": 3439
+        }
+      }
+    },
+    {
+      "id": 1668,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Between the TechCrunch report on Sam Bankman-Fried's trial published on October 1, 2023, and the TechCrunch report on the allegations against Sam Bankman-Fried published on October 7, 2023, was there consistency in the portrayal of the accusations against Sam Bankman-Fried?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.087721582967788,
+          "calls": 1,
+          "tokens": 1643
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.193171293241903,
+          "calls": 3,
+          "tokens": 3365
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.1926677918527275,
+          "calls": 3,
+          "tokens": 3365
+        }
+      }
+    },
+    {
+      "id": 884,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Between the report by FOX News - Health on 'People engaging in virtual interactions' due to the COVID-19 pandemic and the article by Polygon on the 'Dungeons & Dragons campaign' moving to virtual online play, is the trend of virtual engagement for activities typically done in person consistent or inconsistent?",
+      "answer": "Consistent",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Consistent",
+          "text": "The trend of virtual engagement is consistent between the FOX News - Health report and the Polygon article. FOX News - Health notes that due to the pandemic, people's social lives, work, and intimate relationships went virtual and many of these habits have persisted [1, 7]. Similarly, the Polygon article discusses how a local Dungeons & Dragons campaign that used to be played in person moved to virtual online play since the pandemic and continues to be run online [3, 5].",
+          "confidence": null,
+          "seconds": 3.062074749963358,
+          "calls": 1,
+          "tokens": 1805
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Consistent",
+          "text": "The trend of virtual engagement is consistent, as FOX News - Health notes that due to the pandemic people engaged in virtual interactions and habits like videoing each other have persisted [1, 3], and Polygon notes that a Dungeons & Dragons campaign moved from in-person play to virtual online play since the pandemic [2].",
+          "confidence": null,
+          "seconds": 1.9990750006400049,
+          "calls": 2,
+          "tokens": 2374
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Consistent",
+          "text": "The trend of virtual engagement is consistent, as FOX News - Health notes that due to the pandemic people engaged in virtual interactions and habits like videoing each other have persisted [1, 3], and Polygon notes that a Dungeons & Dragons campaign moved from in-person play to virtual online play since the pandemic [2].",
+          "confidence": 0.6666666666666666,
+          "seconds": 5.461659708758816,
+          "calls": 3,
+          "tokens": 3078
+        }
+      }
+    },
+    {
+      "id": 326,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Has the redemption option for cash back rewards as statement credits for cardholders remained consistent between the 'American Express Cash Magnet® card' as reported by Fortune before November 3, 2023, and the 'Fifth Third 1.67% Card' as reported by the same news source?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the redemption option for cash back rewards as statement credits has remained consistent between the American Express Cash Magnet® card [1] and the Fifth Third 1.67% Card [4], as both cards allow cardholders to redeem their rewards for statement credits [1], [4].",
+          "confidence": null,
+          "seconds": 2.627519833156839,
+          "calls": 1,
+          "tokens": 1791
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the redemption option for cash back rewards as statement credits has remained consistent between the cards, as cardholders of both the American Express Cash Magnet® card and the Fifth Third 1.67% Card have the option to redeem their rewards for statement credits [1], [2], [3].",
+          "confidence": null,
+          "seconds": 2.2785988338291645,
+          "calls": 2,
+          "tokens": 2416
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the redemption option for cash back rewards as statement credits has remained consistent between the cards, as cardholders of both the American Express Cash Magnet® card and the Fifth Third 1.67% Card have the option to redeem their rewards for statement credits [1], [2], [3].",
+          "confidence": 0.6666666666666666,
+          "seconds": 3.1299429167993367,
+          "calls": 3,
+          "tokens": 3141
+        }
+      }
+    },
+    {
+      "id": 220,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Between the Sporting News report on Kenneth Walker III's injury impact for fantasy football published on November 21, 2023, and the Sporting News report on the fantasy implications if Kenneth Walker III remains out with his oblique injury published on December 7, 2023, was there inconsistency in how the potential absence of Kenneth Walker III was addressed in terms of fantasy football strategy?",
+      "answer": "no",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.8024261661339551,
+          "calls": 1,
+          "tokens": 1763
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "No",
+          "text": "No, there was consistency in how the potential absence of Kenneth Walker III was addressed. Both reports highlighted the opportunity for rookie backup Zach Charbonnet to step into a prominent role during Walker's absence [3], [4].",
+          "confidence": null,
+          "seconds": 4.842431460274383,
+          "calls": 5,
+          "tokens": 5705
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": 0.0,
+          "seconds": 5.778062960365787,
+          "calls": 6,
+          "tokens": 7029
+        }
+      }
+    },
+    {
+      "id": 1039,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Between the TechCrunch report on Sam Bankman-Fried's trial published on October 1, 2023, and the TechCrunch report on the prosecution's allegations against Sam Bankman-Fried published on October 7, 2023, was there inconsistency in the portrayal of Sam Bankman-Fried's legal challenges?",
+      "answer": "no",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.0599596670363098,
+          "calls": 1,
+          "tokens": 1645
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 7.255888041108847,
+          "calls": 3,
+          "tokens": 3382
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 7.2674865000881255,
+          "calls": 3,
+          "tokens": 3382
+        }
+      }
+    },
+    {
+      "id": 1332,
+      "split": "test",
+      "type": "temporal_query",
+      "question": "Between the report from The Verge on September 28, 2023, concerning Sam Bankman-Fried's image before the collapse of FTX, and the report from Fortune on October 4, 2023, regarding the nature of Sam Bankman-Fried's success with FTX, was there consistency in the portrayal of Sam Bankman-Fried's actions related to the cryptocurrency industry?",
+      "answer": "No",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.812358290888369,
+          "calls": 1,
+          "tokens": 1683
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.9594818318728358,
+          "calls": 3,
+          "tokens": 3417
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.953354291152209,
+          "calls": 3,
+          "tokens": 3417
+        }
+      }
+    },
+    {
+      "id": 1917,
+      "split": "test",
+      "type": "null_query",
+      "question": "Based on the information from two separate articles on Click, which company, known for its innovative technology solutions and mentioned as a key player in the European market expansion, also faced scrutiny in a second article for potential data privacy issues with its latest product release?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.254174206871539,
+          "calls": 1,
+          "tokens": 1503
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.284765416756272,
+          "calls": 5,
+          "tokens": 3707
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.255315917544067,
+          "calls": 5,
+          "tokens": 3707
+        }
+      }
+    },
+    {
+      "id": 1450,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from an article in The Wall Street Journal about the recent surge in Open Interest for tech stocks and a report by Bloomberg on the unusual spike in Open Interest for a specific tech company following a major product announcement, which letter represents the stock symbol of the company that is common to both articles?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.0690588341094553,
+          "calls": 1,
+          "tokens": 1584
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 6.342257624026388,
+          "calls": 3,
+          "tokens": 3301
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 6.31805208302103,
+          "calls": 3,
+          "tokens": 3301
+        }
+      }
+    },
+    {
+      "id": 631,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from a BBC News article and a Reuters report on TomTom Junction Analytics, which city, identified as having the most congested traffic in both reports, also implemented a new traffic management system using TomTom's technology as mentioned in the BBC News article?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.284894875017926,
+          "calls": 1,
+          "tokens": 1559
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 7.389461291255429,
+          "calls": 3,
+          "tokens": 3176
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 7.373200250323862,
+          "calls": 3,
+          "tokens": 3176
+        }
+      }
+    },
+    {
+      "id": 1474,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from a BBC News article and a Financial Times report on Vandita Pant, what is the first letter of the company where she was appointed to a significant leadership role, as mentioned in the BBC News article, and also involved in a major financial deal covered by the Financial Times?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.7915827499236912,
+          "calls": 1,
+          "tokens": 1565
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.7220725836232305,
+          "calls": 3,
+          "tokens": 3290
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.706703750649467,
+          "calls": 3,
+          "tokens": 3290
+        }
+      }
+    },
+    {
+      "id": 1386,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the character descriptions from a Variety article and the production challenges mentioned in a Hollywood Reporter article, which actor is set to play the lead role in the live-action adaptation of The Little Mermaid?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.9180728329811245,
+          "calls": 1,
+          "tokens": 1542
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.7813331270590425,
+          "calls": 3,
+          "tokens": 3168
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.763483252143487,
+          "calls": 3,
+          "tokens": 3168
+        }
+      }
+    },
+    {
+      "id": 803,
+      "split": "test",
+      "type": "null_query",
+      "question": "Based on a New York Times article discussing the latest developments in the New York Office's financial district and a Wall Street Journal report on the impact of remote work on office space demand, which company, identified in both articles, has decided to reduce its office footprint in New York by one floor?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.172423167154193,
+          "calls": 1,
+          "tokens": 1639
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.307144331512973,
+          "calls": 3,
+          "tokens": 3329
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.287931124679744,
+          "calls": 3,
+          "tokens": 3329
+        }
+      }
+    },
+    {
+      "id": 1067,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from an article in The Wall Street Journal and another from USA Today about Scott McCartney, which airline, noted for its customer service improvements in the former, also faced scrutiny for its handling of a specific operational challenge as reported in the latter?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.900477500166744,
+          "calls": 1,
+          "tokens": 1597
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 9.017135998699814,
+          "calls": 3,
+          "tokens": 3221
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 8.997542873723432,
+          "calls": 3,
+          "tokens": 3221
+        }
+      }
+    },
+    {
+      "id": 270,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from an article in The New York Times and another from The Wall Street Journal about Beto Casellas, what is the first letter of the company that Casellas is currently leading as CEO, which has also recently launched a new financial product aimed at improving customer experience?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.7520189159549773,
+          "calls": 1,
+          "tokens": 1549
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.83597133285366,
+          "calls": 3,
+          "tokens": 3176
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.816939958138391,
+          "calls": 3,
+          "tokens": 3176
+        }
+      }
+    },
+    {
+      "id": 656,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the character development described in The New York Times and the casting choices discussed in The Guardian for the film adaptation of The Archies, which actor, according to both sources, is set to portray the role of the lead guitarist in the band?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.7255172920413315,
+          "calls": 1,
+          "tokens": 1657
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.2394039581995457,
+          "calls": 3,
+          "tokens": 3331
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.217087916098535,
+          "calls": 3,
+          "tokens": 3331
+        }
+      }
+    },
+    {
+      "id": 2332,
+      "split": "test",
+      "type": "null_query",
+      "question": "What is the first letter of the name of the CEO who, according to a Bloomberg article, announced a new software update for Tesla vehicles that would improve battery efficiency, and was also mentioned in a Reuters report discussing potential challenges with the supply chain for the company's upcoming Cybertruck production?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.9763177500572056,
+          "calls": 1,
+          "tokens": 1564
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 6.872931665740907,
+          "calls": 3,
+          "tokens": 3266
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 6.782540790969506,
+          "calls": 3,
+          "tokens": 3266
+        }
+      }
+    },
+    {
+      "id": 1002,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the updates from an article in The Verge about Apple Maps' new features and the improvements mentioned in a Bloomberg report, which single letter represents the first initial of the Apple executive who is overseeing the integration of these enhancements into the Apple Maps platform?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.0673468748573214,
+          "calls": 1,
+          "tokens": 1504
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 6.863503250526264,
+          "calls": 3,
+          "tokens": 3091
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 6.841874250443652,
+          "calls": 3,
+          "tokens": 3091
+        }
+      }
+    },
+    {
+      "id": 1940,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from an article in The Times of India and another from The Hindu about Asha Shobana, which city is she planning to organize her next major dance recital in, if she has recently been awarded for her contributions to classical dance in Chennai and is also known for conducting workshops in Bangalore?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.1567460841033608,
+          "calls": 1,
+          "tokens": 1663
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.9990036247763783,
+          "calls": 3,
+          "tokens": 3614
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.973460581386462,
+          "calls": 3,
+          "tokens": 3614
+        }
+      }
+    },
+    {
+      "id": 1506,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from an article in The Economic Times and another in Business Standard about Nikhil Nanda, which company, known for its manufacturing in the agricultural sector, has Nanda as its managing director and also recently announced a collaboration with a Japanese firm to enhance technological advancements in their products?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.011138540925458,
+          "calls": 1,
+          "tokens": 1438
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.01069899997674,
+          "calls": 3,
+          "tokens": 2887
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 9.991391751216725,
+          "calls": 3,
+          "tokens": 2887
+        }
+      }
+    },
+    {
+      "id": 1094,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from a New York Times article on the philanthropic efforts of the Overture Foundation and a Forbes report on their financial strategies, which board member, known for their innovative investment approach as per Forbes, also spearheaded a major educational initiative mentioned in the New York Times?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.9211590830236673,
+          "calls": 1,
+          "tokens": 1525
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 7.457073959289119,
+          "calls": 3,
+          "tokens": 2991
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 7.431131541263312,
+          "calls": 3,
+          "tokens": 2991
+        }
+      }
+    },
+    {
+      "id": 2419,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the character development described in the New York Times article and the plot twist revealed in the Variety review, which character in the show \"Poker Face\" is portrayed as having a surprising connection to the protagonist's past?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.901382792275399,
+          "calls": 1,
+          "tokens": 1506
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.138207582989708,
+          "calls": 3,
+          "tokens": 3082
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.11182558326982,
+          "calls": 3,
+          "tokens": 3082
+        }
+      }
+    },
+    {
+      "id": 827,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from an article by The Times of India and another by The Hindustan Times on Jaya Bachchan, which character from a film discussed in both articles is portrayed by an actor who has also served as a member of the Rajya Sabha?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.7004164999816567,
+          "calls": 1,
+          "tokens": 1640
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.61023166612722,
+          "calls": 3,
+          "tokens": 3354
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.586189458379522,
+          "calls": 3,
+          "tokens": 3354
+        }
+      }
+    },
+    {
+      "id": 1314,
+      "split": "test",
+      "type": "null_query",
+      "question": "What is the first letter of the startup, featured in both The Economic Times and YourStory, that received significant funding from a major venture capital firm and is also collaborating with a well-known tech giant on a project to enhance urban mobility solutions?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.6172608332708478,
+          "calls": 1,
+          "tokens": 1549
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.297466624761,
+          "calls": 3,
+          "tokens": 3122
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.421091665746644,
+          "calls": 3,
+          "tokens": 3122
+        }
+      }
+    },
+    {
+      "id": 205,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from a New York Times article discussing Miley Cyrus's philanthropic efforts and a Rolling Stone piece detailing her musical collaborations, which single character can be identified as both the initial of the organization she supports and the first letter of the last name of an artist she has recently collaborated with?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.3604659158736467,
+          "calls": 1,
+          "tokens": 1720
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 9.315570208244026,
+          "calls": 3,
+          "tokens": 3495
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 9.3035811658483,
+          "calls": 3,
+          "tokens": 3495
+        }
+      }
+    },
+    {
+      "id": 869,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from an article in The New York Times and another in The Wall Street Journal about Packy McCormick, what single letter represents the first initial of the city where Packy McCormick's new startup is headquartered, as mentioned in both articles?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.8383475828450173,
+          "calls": 1,
+          "tokens": 1606
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.316417083609849,
+          "calls": 3,
+          "tokens": 3301
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.286251708399504,
+          "calls": 3,
+          "tokens": 3301
+        }
+      }
+    },
+    {
+      "id": 128,
+      "split": "test",
+      "type": "null_query",
+      "question": "Based on a report by Bloomberg and a separate article by Reuters, what is the first letter of the name of the company that ACI Worldwide Inc. is reportedly in advanced talks to acquire, which also recently partnered with a major European bank to enhance its payment solutions?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.086969249881804,
+          "calls": 1,
+          "tokens": 1661
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.955666584195569,
+          "calls": 3,
+          "tokens": 3196
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.9322463339194655,
+          "calls": 3,
+          "tokens": 3196
+        }
+      }
+    },
+    {
+      "id": 1272,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the economic reforms discussed in a Bloomberg article and the agricultural advancements mentioned in a Reuters report on Zambia, which minister's initial of their first name would be central to both implementing fiscal policies and promoting technological innovations in farming?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.6564242499880493,
+          "calls": 1,
+          "tokens": 1461
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.758769083768129,
+          "calls": 3,
+          "tokens": 2954
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.758055458078161,
+          "calls": 3,
+          "tokens": 2954
+        }
+      }
+    },
+    {
+      "id": 1604,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the financial performance outlined in the Bloomberg article and the strategic partnerships mentioned in the Reuters report on Poodle Holdings, which division, represented by its initial, is poised for the most significant expansion in the upcoming fiscal year?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.0745542920194566,
+          "calls": 1,
+          "tokens": 1655
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 7.122714333934709,
+          "calls": 3,
+          "tokens": 3297
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 7.103114332770929,
+          "calls": 3,
+          "tokens": 3297
+        }
+      }
+    },
+    {
+      "id": 1070,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from two articles on TheSpAndroid, which character, introduced in the first article as a new addition to a popular mobile game and described in the second article as having a unique ability to control time, has become a fan favorite for their distinctive gameplay mechanics?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.907405749661848,
+          "calls": 1,
+          "tokens": 1586
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.732260999968275,
+          "calls": 3,
+          "tokens": 3205
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.7059560001362115,
+          "calls": 3,
+          "tokens": 3205
+        }
+      }
+    },
+    {
+      "id": 233,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from an article in The Guardian and another in The New York Times on Ralf-Peter Schäfer, what is the first letter of the city where Schäfer's company is planning to expand its traffic management solutions, as mentioned in both articles?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.429033874068409,
+          "calls": 1,
+          "tokens": 1358
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.121781791094691,
+          "calls": 3,
+          "tokens": 3056
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.100205582100898,
+          "calls": 3,
+          "tokens": 3056
+        }
+      }
+    },
+    {
+      "id": 818,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the environmental initiatives discussed in a New York Times article and the tourism statistics mentioned in a report by The Guardian, which letter represents the first initial of the mayor of Cancun who is overseeing the implementation of sustainable practices to address the ecological concerns raised by the increased number of visitors?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.5258517081383616,
+          "calls": 1,
+          "tokens": 1532
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.075964041985571,
+          "calls": 3,
+          "tokens": 3306
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.0523410006426275,
+          "calls": 3,
+          "tokens": 3306
+        }
+      }
+    },
+    {
+      "id": 2465,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the economic reforms discussed in a Bloomberg article and the environmental initiatives mentioned in a Reuters report on Kazakhstan, which ministry, symbolized by a single letter, would be primarily responsible for overseeing the implementation of policies that address both economic growth and environmental protection in Kazakhstan?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.5316735836677253,
+          "calls": 1,
+          "tokens": 1481
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.775897791841999,
+          "calls": 3,
+          "tokens": 2984
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.7569042085669935,
+          "calls": 3,
+          "tokens": 2984
+        }
+      }
+    },
+    {
+      "id": 2162,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the specifications of the latest smartphone model announced by Samsung as reported by GSMArena, and the battery performance improvements mentioned in a separate GSMArena article discussing advancements in mobile technology, which single letter of the alphabet is shared by the model name of the smartphone and the name of the new battery technology?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.9813392499927431,
+          "calls": 1,
+          "tokens": 1603
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.8170795009937137,
+          "calls": 3,
+          "tokens": 3307
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.7859457908198237,
+          "calls": 3,
+          "tokens": 3307
+        }
+      }
+    },
+    {
+      "id": 1578,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from an article in The Economic Times and another in YourStory about Sajith Pai, what single letter represents the initial of the venture capital firm where he is a director, which has also recently invested in a new ed-tech startup?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.8312100418843329,
+          "calls": 1,
+          "tokens": 1493
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.321595332119614,
+          "calls": 3,
+          "tokens": 3154
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.131298291962594,
+          "calls": 3,
+          "tokens": 3154
+        }
+      }
+    },
+    {
+      "id": 1928,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the economic policies discussed in a Bloomberg article on Greater China and the environmental initiatives mentioned in a South China Morning Post report, which city, undergoing both economic and environmental transformations, is the capital of the province that was highlighted in both articles?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.2598115419968963,
+          "calls": 1,
+          "tokens": 1505
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.5661797518841922,
+          "calls": 3,
+          "tokens": 3089
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.5531593353953212,
+          "calls": 3,
+          "tokens": 3089
+        }
+      }
+    },
+    {
+      "id": 536,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from an article in The New York Times and another in Architectural Digest about Eny Lee Parker, which city, known for a significant design event that Parker participated in according to The New York Times, is also where she unveiled a new collection as reported by Architectural Digest?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.2685484159737825,
+          "calls": 1,
+          "tokens": 1577
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.6640611249022186,
+          "calls": 3,
+          "tokens": 3257
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.638203084236011,
+          "calls": 3,
+          "tokens": 3257
+        }
+      }
+    },
+    {
+      "id": 1066,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from an article in The Times of India and another in The Economic Times about Simran Bahadur, which team, mentioned as her favorite in The Times of India, also has a player that was highlighted for their performance in The Economic Times article?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.8684401251375675,
+          "calls": 1,
+          "tokens": 1693
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.6259617088362575,
+          "calls": 3,
+          "tokens": 3696
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.6066120830364525,
+          "calls": 3,
+          "tokens": 3696
+        }
+      }
+    },
+    {
+      "id": 527,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from an article in The Times of India and another from The Hindu, which city, known for hosting a significant cultural festival according to the first source, also faced infrastructure challenges during a recent international sports event as reported by the second source?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.8818567499984056,
+          "calls": 1,
+          "tokens": 1556
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.8316599579993635,
+          "calls": 3,
+          "tokens": 3147
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.787924666889012,
+          "calls": 3,
+          "tokens": 3147
+        }
+      }
+    },
+    {
+      "id": 1004,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the financial performance outlined in a Bloomberg article and the strategic business decisions discussed in a Wall Street Journal article, which Alphabet Inc. executive, identified by a single initial, is responsible for overseeing both the area that experienced the most significant growth and the division that is facing the most substantial restructuring?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.017706499202177,
+          "calls": 1,
+          "tokens": 1502
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.721884123980999,
+          "calls": 3,
+          "tokens": 3121
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.686394790187478,
+          "calls": 3,
+          "tokens": 3121
+        }
+      }
+    },
+    {
+      "id": 2450,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the updates to Google Maps as reported by The Verge and the new features introduced as per an article on Engadget, which single letter represents both the beginning of a feature that allows users to explore a city's most popular neighborhoods and the start of the name of the city where Google announced these updates at their annual developer conference?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.9460035839583725,
+          "calls": 1,
+          "tokens": 1490
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.783395499223843,
+          "calls": 3,
+          "tokens": 3077
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.768059999216348,
+          "calls": 3,
+          "tokens": 3077
+        }
+      }
+    },
+    {
+      "id": 2353,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from a New York Times article discussing the recent geological activity in Yellowstone and a BBC report on the wildlife migration patterns within the same region, which species, known for its antlers, has been observed to alter its migratory routes in response to the changes in geothermal features?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.9562585831154138,
+          "calls": 1,
+          "tokens": 1645
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.356190040241927,
+          "calls": 3,
+          "tokens": 3366
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.323456291342154,
+          "calls": 3,
+          "tokens": 3366
+        }
+      }
+    },
+    {
+      "id": 1062,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from an article by Variety and another by The Hollywood Reporter on \"Transformers: Rise of the Beasts,\" which character is reported by Variety to have a significant new role in the film and is also mentioned by The Hollywood Reporter as having a notable scene involving a highway chase?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.0536686670966446,
+          "calls": 1,
+          "tokens": 1579
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.5584450841415673,
+          "calls": 3,
+          "tokens": 3208
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.384706500917673,
+          "calls": 3,
+          "tokens": 3208
+        }
+      }
+    },
+    {
+      "id": 2544,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from an article in The Times of India and another in The Economic Times about Shweta Bachchan Nanda, which fashion brand, associated with her as per The Times of India, launched a new collection that, according to The Economic Times, was inspired by the personal style of a family member whose name begins with the first letter of the English alphabet?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.9770730829332024,
+          "calls": 1,
+          "tokens": 1548
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.5523111678194255,
+          "calls": 3,
+          "tokens": 3209
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.5279259169474244,
+          "calls": 3,
+          "tokens": 3209
+        }
+      }
+    },
+    {
+      "id": 1773,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the financial performance update from a CNBC article and the strategic expansion plans discussed in a Bloomberg report, which division within Bank of America Corporation is both the leading contributor to the company's revenue growth and is also slated for significant investment to enhance its international presence?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.0916320418473333,
+          "calls": 1,
+          "tokens": 1656
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.72338349907659,
+          "calls": 3,
+          "tokens": 3301
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.6951257071923465,
+          "calls": 3,
+          "tokens": 3301
+        }
+      }
+    },
+    {
+      "id": 2527,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the information from a BBC News article detailing Dua Lipa's involvement in philanthropy and a Rolling Stone piece discussing her collaboration with a Grammy-winning artist, which single character is shared by the name of the charity she supports and the last name of the artist she collaborated with?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.9931888340506703,
+          "calls": 1,
+          "tokens": 1796
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.65347349899821,
+          "calls": 3,
+          "tokens": 3569
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.6543277089949697,
+          "calls": 3,
+          "tokens": 3569
+        }
+      }
+    },
+    {
+      "id": 1592,
+      "split": "test",
+      "type": "null_query",
+      "question": "Considering the updates from a New York Times article on the integration of new AI features into Microsoft Teams and a Forbes article discussing the expansion of Microsoft Teams into new markets, which letter represents the first initial of the CEO of Microsoft who is overseeing these strategic developments?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "wrong",
+          "status": "answered",
+          "short_answer": "S",
+          "text": "The CEO of Microsoft overseeing strategic developments is Satya Nadella [4], whose first initial is S.",
+          "confidence": null,
+          "seconds": 1.1850573339033872,
+          "calls": 1,
+          "tokens": 1589
+        },
+        "crag": {
+          "outcome": "wrong",
+          "status": "answered",
+          "short_answer": "S",
+          "text": "The CEO of Microsoft overseeing these developments is Satya Nadella, whose first initial is S [1].",
+          "confidence": null,
+          "seconds": 1.6724467920139432,
+          "calls": 2,
+          "tokens": 1850
+        },
+        "crag_trust": {
+          "outcome": "wrong",
+          "status": "answered",
+          "short_answer": "S",
+          "text": "The CEO of Microsoft overseeing these developments is Satya Nadella, whose first initial is S [1].",
+          "confidence": 0.5,
+          "seconds": 2.7163095839787275,
+          "calls": 3,
+          "tokens": 2135
+        }
+      }
+    }
+  ]
+}

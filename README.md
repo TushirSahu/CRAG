@@ -4,8 +4,8 @@
 
 **A question-answering agent that checks its evidence, and says "I don't know" when the evidence isn't there.**
 
-Plain RAG answers from whatever its search returns, even when the search missed. This agent
-grades the passages first. If they are weak, it rewrites the query and searches the web once.
+Plain RAG searches once and has to work with whatever comes back. This agent grades the
+passages first. If they are weak, it rewrites the query and searches the web once.
 Then it checks every claim in its answer against the sources, and refuses to answer if too few
 are supported.
 
@@ -32,8 +32,30 @@ itself breaks, the answer is shown but marked as unverified.
 
 ## Benchmark
 
-[`eval/`](eval/README.md) compares plain RAG with this agent on 100 questions, 40 of which the
-documents cannot answer. Results will be added here after the first full run.
+I compared plain RAG with this agent on 100 questions about news articles, 40 of which the
+articles cannot answer. All systems share the same model and search, and web search is off.
+
+![Correct, declined and wrong answers for the three systems](eval/results/chart.png)
+
+| | Correct, of 60 answerable | Declined, of 40 unanswerable | Median time | Model calls |
+|---|---|---|---|---|
+| Plain RAG | 24 (40%) | 39 | 1.3 s | 1.0 |
+| CRAG | 28 (47%) | 39 | 5.1 s | 3.1 |
+| CRAG + trust check | 26 (43%) | 39 | 5.7 s | 3.5 |
+
+- **Grading and retrying may help, but this test can't prove it.** CRAG got 7 questions right
+  that plain RAG missed, and missed 3 that plain RAG got. A gap that size can be chance
+  (exact McNemar test, p = 0.34).
+- **The trust check did not pay off here.** It removed no wrong answers and turned two correct
+  ones into "I don't know".
+- **Plain RAG was already good at declining.** Told that it may say the answer isn't there, it
+  did so on 39 of 40 unanswerable questions, the same as the agent.
+- **The extra checks take about four times as long.**
+
+Few answers were wrong, so there was little for the trust check to catch. See the
+[method](eval/README.md), [every answer](eval/results/test.json), and a
+[scoring audit](eval/results/audit.md) that found two scorer mistakes; fixing them would not
+change the gaps in correct answers.
 
 ## Run it locally
 

@@ -36,7 +36,7 @@ def draw(summary: dict, path: Path) -> None:
                     continue
                 _, color, ink = OUTCOMES[key]
                 ax.barh(row, count, 0.5, left, color=color, edgecolor="white", linewidth=2)
-                if count / system[group]["n"] >= 0.03:
+                if count / system[group]["n"] >= 0.02:
                     ax.text(left + count / 2, row, count, color=ink, ha="center", va="center")
                 left += count
         n = next(iter(summary.values()))[group]["n"]
