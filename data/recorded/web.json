@@ -1,0 +1,31 @@
+{
+  "question": "In the paper Corrective Retrieval Augmented Generation by Yan et al., which model is used as the retrieval evaluator?",
+  "recorded_at": "2026-12-25",
+  "steps": [
+    "Searched the papers: 10 passages found",
+    "Checked relevance: none useful",
+    "Rewrote the search: Corrective Retrieval Augmented Generation Yan et al retrieval evaluator model",
+    "Searched the web for more evidence",
+    "Checked relevance: 2 useful",
+    "Wrote an answer",
+    "Checked every claim: 100% supported"
+  ],
+  "answer": {
+    "status": "answered",
+    "text": "The model used as the retrieval evaluator is T5-large (0.77B), which is fine-tuned to score query-document relevance [1], [2].",
+    "short_answer": "T5-large",
+    "docs": [
+      {
+        "content": "# Source: Yan et al. 2024: Corrective Retrieval Augmented Generation (CRAG)\nPaper adding a lightweight retrieval evaluator that triggers refine, web-search or both depending on confidence.\n### Contents\n- What: research paper, arXiv:2401.15884\n- Author: Shi-Qi Yan, Jia-Chen Gu, Yun Zhu, Zhen-Hua Ling\n- Date: 2024-01-29 (v3 2024-10-07)\n- Original: arXiv:2401.15884 [...] \n## Key claims\n- Evaluator: T5-large (0.77B) fine-tuned to score query-document relevance in \\[-1, 1], with per-dataset upper and lower thresholds.\n- Correct (some document above the upper threshold): refine internal documents. Incorrect (all below the lower threshold): discard them and use web search. Ambiguous: combine both.\n- Decompose-then-recompose: split documents into strips, score each, keep the best and concatenate. [...] \n- Web fallback: an LLM rewrites the question into short keyword queries; top 5 search results, preferring Wikipedia, go through the same refinement.\n- Gains over standard RAG on PopQA, Biography, PubHealth and ARC-Challenge, e.g. PubHealth 75.6 vs 39.0 with a Self-RAG 7B generator.\n- Limitation: depends on a separately fine-tuned evaluator.",
+        "source": "https://aitanyan.com/wiki/sources/yan-2024-corrective-rag",
+        "page": 0
+      },
+      {
+        "content": "Skip to content\n\nRAG Explained Better\n\n# Corrective RAG (CRAG): Grading Retrieval Before Generating\n\nA retrieval evaluator that triggers re-retrieval or web fallback, and the latency it trades for accuracy.\n\nMrunmay Phanse Updated 2026-09-17\n\nCorrective RAG (CRAG) is the Yan et al. (2024) architecture that grades retrieved documents with a lightweight evaluator and triggers Correct refine, Incorrect web fallback, or Ambiguous blend before generation. [...] \n## How does Corrective RAG grade retrieval before generating?\nCRAG scores every retrieved document against the query with a fine-tuned T5-large retrieval evaluator (about 0.77B parameters), producing a relevance score on [-1, 1] per query-document pair (Yan et al., 2024, §4.2). Those scores are compared to an upper and a lower threshold. The outcome triggers exactly one of three actions before generation runs.\n\n Three routes from an evaluator score to a CRAG action. [...] CRAG’s evaluator score sorts every retrieval into exactly one of three actions: above the upper threshold keeps and refines the corpus hits, below the lower threshold drops them for a web search, and a score in between blends both sources so neither has to carry the answer alone.\n\nThe three actions are defined in Yan et al. (2024, §4.3) and restated across Meilisearch, GeeksforGeeks, and DataCamp’s LangGraph tutorial.",
+        "source": "https://ragexplainedbetter.com/architectures/corrective",
+        "page": 0
+      }
+    ],
+    "confidence": 1.0
+  }
+}

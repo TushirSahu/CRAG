@@ -1,26 +1,13 @@
-# Use official Python 3.10 slim image for a smaller footprint
-FROM python:3.10-slim
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
 
-# Set the working directory in the container
 WORKDIR /app
+RUN useradd --create-home app && chown app /app
+USER app
 
-# Install system dependencies required for some Python packages (like ChromaDB)
-RUN apt-get update && apt-get install -y \
-    build-essential \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
+COPY --chown=app pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --no-install-project
+COPY --chown=app src ./src
+RUN uv sync --locked --no-dev --no-editable
 
-# Copy the requirements file first to leverage Docker cache for dependencies
-COPY requirements.txt .
-
-# Install dependencies
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy the rest of the application code
-COPY . .
-
-# Expose the port Streamlit or your app runs on
-EXPOSE 8501
-
-# Command to run the application (Assumes you are using Streamlit for app.py)
-CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+EXPOSE 8000
+CMD ["/app/.venv/bin/uvicorn", "crag.api:app", "--host", "0.0.0.0", "--port", "8000"]

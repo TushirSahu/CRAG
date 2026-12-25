@@ -1,143 +1,109 @@
-"""Streamlit UI for the Agentic Knowledge Engine.
-
-Multi-resolution retrieval (RAPTOR + LanceDB hybrid), time-aware evidence, and a
-verifiable trust layer that shows a confidence score and abstains when grounding
-is weak.
-"""
-
-import os
-import tempfile
+import logging
+from datetime import date
 
 import streamlit as st
-from dotenv import load_dotenv
 
-load_dotenv(override=True)
+from crag import demo
+from crag.agent import Answer, stream
 
-from src.agent.graph import app as crag_app
-from src.agent.nodes import get_cache, get_store
-from src.data.ingestion import extract_documents_from_pdf
-from src.index.builder import index_documents
+REPO = "https://github.com/TushirSahu/CRAG"
+EXAMPLES_HINT = "The recorded examples above still work."
 
-st.set_page_config(page_title="Agentic Knowledge Engine", page_icon="🧠", layout="wide")
-st.title("🧠 Agentic Knowledge Engine")
+st.set_page_config(page_title="CRAG demo", page_icon=":material/fact_check:")
 
-langsmith_active = (
-    os.getenv("LANGCHAIN_TRACING_V2", "").lower() == "true"
-    or os.getenv("LANGSMITH_TRACING", "").lower() == "true"
-)
-st.caption(
-    "🟢 LangSmith observability active" if langsmith_active else "🔴 Telemetry disabled (set LANGCHAIN_API_KEY)"
-)
 
-# --- Sidebar: ingestion + ops -------------------------------------------
-with st.sidebar:
-    st.header("📂 Knowledge Base")
-    uploaded_file = st.file_uploader("Upload a PDF document", type=["pdf"])
-    if uploaded_file is not None and st.button("Ingest Document"):
-        with st.spinner("Extracting, building RAPTOR tree, embedding..."):
-            with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp:
-                tmp.write(uploaded_file.getvalue())
-                tmp_path = tmp.name
-            try:
-                docs = extract_documents_from_pdf(tmp_path, source_name=uploaded_file.name)
-                n_nodes = index_documents(docs)
-                st.success(f"Indexed {n_nodes} nodes (leaves + summaries) from {uploaded_file.name}!")
-            finally:
-                os.remove(tmp_path)
+@st.cache_resource(show_spinner="Reading the papers. This takes about a minute on first use.")
+def get_deps():
+    return demo.build_deps()
 
-    st.divider()
-    st.header("⚙️ Status")
-    col1, col2 = st.columns(2)
-    col1.metric("LangSmith", "Active" if langsmith_active else "Offline")
+
+@st.cache_resource
+def get_daily_limit():
+    return demo.DailyLimit(demo.SETTINGS.daily_limit)
+
+
+def show_answer(answer: Answer) -> None:
+    if answer.status == "error":
+        st.error(answer.text)
+        return
+    if answer.status == "abstained":
+        st.info(answer.text)
+    else:
+        st.text(answer.text)
+    if answer.status == "unverified":
+        st.warning("The claim check could not run, so treat this answer with care.")
+    if answer.confidence is not None:
+        st.metric("Claims supported by the evidence", f"{answer.confidence:.0%}")
+    if answer.docs:
+        with st.expander(f"Evidence ({len(answer.docs)})"):
+            for number, doc in enumerate(answer.docs, start=1):
+                page = f", page {doc['page']}" if doc["page"] else ""
+                st.text(f"[{number}] {doc['source']}{page}\n{doc['content']}")
+                if doc["source"].startswith("https://"):
+                    st.link_button("Open page", doc["source"], key=f"source-{number}")
+
+
+def show_recorded(name: str) -> None:
+    run = demo.load_run(demo.RECORDED / f"{name}.json")
+    st.subheader(run["question"])
+    st.caption(f"Recorded run, {run['recorded_at']}")
+    with st.status("Steps", state="complete", expanded=True):
+        for step in run["steps"]:
+            st.text(step)
+    show_answer(run["answer"])
+
+
+def show_live(question: str) -> None:
+    if not question.strip():
+        st.warning("Please enter a question.")
+        return
     try:
-        col2.metric("Knowledge Nodes", get_store().count())
+        deps = get_deps()
     except Exception:
-        col2.metric("Knowledge Nodes", 0)
+        logging.exception("Could not start live questions")
+        st.warning(f"Live questions are not available right now. {EXAMPLES_HINT}")
+        return
+    asked = st.session_state.get("asked", 0)
+    if asked >= demo.SETTINGS.session_limit:
+        st.warning(f"You have used all live questions for this visit. {EXAMPLES_HINT}")
+        return
+    if not get_daily_limit().take(date.today()):
+        st.warning(f"Today's live questions are used up. {EXAMPLES_HINT}")
+        return
+    st.session_state.asked = asked + 1
 
-    st.divider()
-    if st.button("Clear Semantic Cache"):
-        get_cache().clear()
-        get_cache.cache_clear()
-        st.success("Cache wiped!")
-    if st.button("Clear Knowledge Base"):
-        get_store.cache_clear()
-        get_store().reset()
-        get_cache().clear()  # stale answers must not outlive the documents they cited
-        get_cache.cache_clear()
-        st.success("Knowledge base wiped! The agent has forgotten all documents.")
+    st.text(question)
+    with st.status("Working", expanded=True) as status:
+        for name, update in stream(question, deps, demo.SETTINGS):
+            if name != "answer":
+                st.text(demo.describe(name, update))
+        status.update(label="Steps", state="complete")
+    show_answer(update["answer"])
 
-# --- Chat ----------------------------------------------------------------
-st.markdown(
-    "Ask a question. The agent retrieves at multiple resolutions, grades its own "
-    "evidence, falls back to web search when needed, and reports how confident it is."
+
+st.title("Ask the RAG papers")
+st.write(
+    "This agent checks its evidence before answering. If the papers fall short it searches "
+    "the web once, and if that fails it says it doesn't know."
 )
+st.caption(f"Covers Self-RAG, RAPTOR, Ragas, GraphRAG, and Adaptive-RAG. [Code]({REPO})")
 
-if "messages" not in st.session_state:
-    st.session_state.messages = []
+chosen = None
+columns = st.columns(2)
+for index, (name, (label, question)) in enumerate(demo.EXAMPLES.items()):
+    ready = (demo.RECORDED / f"{name}.json").exists()
+    if columns[index % 2].button(
+        label, key=name, help=question, disabled=not ready, width="stretch"
+    ):
+        chosen = name
 
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
+with st.form("live", border=False):
+    typed = st.text_input(
+        "Your question", key="question", max_chars=demo.SETTINGS.max_question_chars
+    )
+    submitted = st.form_submit_button("Ask", key="ask", type="primary")
 
-if prompt := st.chat_input("Ask a question about your documents (or anything else)..."):
-    with st.chat_message("user"):
-        st.markdown(prompt)
-    st.session_state.messages.append({"role": "user", "content": prompt})
-
-    with st.chat_message("assistant"):
-        with st.status("Agent is thinking...", expanded=True) as status:
-            inputs = {"question": prompt, "retry_count": 0, "chat_history": st.session_state.messages}
-            final_generation, final_documents, confidence = "", [], None
-            cached, verified = False, True
-            labels = {
-                "cache_lookup": "⚡ Checking semantic cache...",
-                "retrieve": "📚 Retrieving (multi-resolution)...",
-                "grade_documents": "⚖️ Grading evidence...",
-                "web_search": "🌐 Searching the web...",
-                "sql_tool": "🗄️ Querying analytics database...",
-                "generate": "✍️ Synthesizing answer...",
-                "verify": "🔎 Verifying grounding...",
-                "cache_write": "💾 Caching trusted answer...",
-                "abstain": "🤖 Abstaining (insufficient evidence)...",
-                "unverified": "⚠️ Answer could not be verified...",
-            }
-            for output in crag_app.stream(inputs):
-                for key, value in output.items():
-                    if key in labels:
-                        st.write(labels[key])
-                    if key == "rewrite_query":
-                        st.write(f"🔄 Rewriting query to: '{value['question']}'")
-                    if value.get("cached"):
-                        cached = True
-                    if "generation" in value:
-                        final_generation = value["generation"]
-                    if value.get("documents"):
-                        final_documents = value["documents"]
-                    if value.get("confidence") is not None:
-                        confidence = value["confidence"]
-                    if value.get("verified") is not None:
-                        verified = value["verified"]
-            status.update(label="Process Complete!", state="complete", expanded=False)
-
-        st.markdown(final_generation)
-        if cached:
-            st.success("⚡ Answer retrieved from the semantic cache.")
-        elif not verified:
-            st.warning("Could not verify this answer against the sources — treat with caution.")
-        elif confidence is not None:
-            pct = int(confidence * 100)
-            (st.success if pct >= 70 else st.warning if pct >= 50 else st.error)(
-                f"Trust score: {pct}% of claims grounded in retrieved evidence."
-            )
-
-        if final_documents:
-            with st.expander("Show Sources"):
-                for i, doc in enumerate(final_documents, start=1):
-                    meta = doc.get("metadata", {})
-                    stale = " ⏳ stale" if meta.get("stale") else ""
-                    level = meta.get("level", 0)
-                    kind = "summary" if meta.get("node_type") == "summary" else "leaf"
-                    st.markdown(f"**[Source {i}] {meta.get('source', 'Unknown')}** · {kind} L{level}{stale}")
-                    st.caption(f"{doc.get('content', '')[:300]}...")
-
-        st.session_state.messages.append({"role": "assistant", "content": final_generation})
+if chosen:
+    show_recorded(chosen)
+elif submitted:
+    show_live(typed)

@@ -1,0 +1,18 @@
+{
+  "question": "How much did the Self-RAG authors pay for electricity to train their model?",
+  "recorded_at": "2026-12-25",
+  "steps": [
+    "Searched the papers: 10 passages found",
+    "Checked relevance: none useful",
+    "Rewrote the search: Self-RAG electricity cost training model",
+    "Searched the web for more evidence",
+    "Checked relevance: none useful"
+  ],
+  "answer": {
+    "status": "abstained",
+    "text": "I don't know. I couldn't find enough evidence to answer this.",
+    "short_answer": "",
+    "docs": [],
+    "confidence": null
+  }
+}

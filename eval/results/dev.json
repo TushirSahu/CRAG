@@ -1,0 +1,914 @@
+{
+  "split": "dev",
+  "date": "2026-12-25",
+  "dataset_revision": "71ac0d0bd1f951d2d6b70311f7d2ae404e1ffa82",
+  "settings": {
+    "db_path": ".data/eval",
+    "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "llm_model": "gemini-3.5-flash-lite",
+    "chunk_size": 500,
+    "chunk_overlap": 50,
+    "k": 10,
+    "min_confidence": 0.5,
+    "fallback": "corpus",
+    "trust_gate": true,
+    "max_question_chars": 1000,
+    "session_limit": 5,
+    "daily_limit": 50
+  },
+  "summary": {
+    "plain": {
+      "answerable": {
+        "n": 12,
+        "correct": 6,
+        "abstained": 6,
+        "wrong": 0,
+        "error": 0,
+        "success_ci95": [
+          0.2537781703934222,
+          0.7462218296065778
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.2425007574992425
+        ]
+      },
+      "unanswerable": {
+        "n": 8,
+        "correct": 0,
+        "abstained": 8,
+        "wrong": 0,
+        "error": 0,
+        "success_ci95": [
+          0.6755843804891231,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.3244156195108769
+        ]
+      },
+      "unverified": 0,
+      "latency_median": 3.6777067504590377,
+      "latency_p95": 4.608643000945449,
+      "calls_per_question": 1,
+      "tokens_per_question": 1621.8
+    },
+    "crag": {
+      "answerable": {
+        "n": 12,
+        "correct": 7,
+        "abstained": 4,
+        "wrong": 1,
+        "error": 0,
+        "success_ci95": [
+          0.3195073356553728,
+          0.8067425380947534
+        ],
+        "wrong_ci95": [
+          0.014864709450773488,
+          0.35388592179859524
+        ]
+      },
+      "unanswerable": {
+        "n": 8,
+        "correct": 0,
+        "abstained": 8,
+        "wrong": 0,
+        "error": 0,
+        "success_ci95": [
+          0.6755843804891231,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.3244156195108769
+        ]
+      },
+      "unverified": 0,
+      "latency_median": 7.184395875083283,
+      "latency_p95": 12.904860500013456,
+      "calls_per_question": 3.3,
+      "tokens_per_question": 3400.75
+    },
+    "crag_trust": {
+      "answerable": {
+        "n": 12,
+        "correct": 7,
+        "abstained": 4,
+        "wrong": 1,
+        "error": 0,
+        "success_ci95": [
+          0.3195073356553728,
+          0.8067425380947534
+        ],
+        "wrong_ci95": [
+          0.014864709450773488,
+          0.35388592179859524
+        ]
+      },
+      "unanswerable": {
+        "n": 8,
+        "correct": 0,
+        "abstained": 8,
+        "wrong": 0,
+        "error": 0,
+        "success_ci95": [
+          0.6755843804891231,
+          1.0
+        ],
+        "wrong_ci95": [
+          0.0,
+          0.3244156195108769
+        ]
+      },
+      "unverified": 0,
+      "latency_median": 8.669110854621977,
+      "latency_p95": 16.343282541725785,
+      "calls_per_question": 3.7,
+      "tokens_per_question": 3692.75
+    }
+  },
+  "questions": [
+    {
+      "id": 765,
+      "split": "dev",
+      "type": "inference_query",
+      "question": "Who is the individual associated with the cryptocurrency industry who, according to articles from The Verge and TechCrunch, presented himself as trustworthy before his company's collapse, admitted to being informed about financial discrepancies after judicial intervention, was alleged to have instructed a colleague to use customer funds to repay debts, and is accused by the prosecution of committing fraud for personal gain?",
+      "answer": "Sam Bankman-Fried",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "The individual is Sam Bankman-Fried, the founder of the failed cryptocurrency exchange FTX [2], who is accused of orchestrating a massive financial fraud [1], misappropriating customer funds [2], and using billions in customer deposits for personal real estate, investments, and repaying debts [7].",
+          "confidence": null,
+          "seconds": 4.256523667136207,
+          "calls": 1,
+          "tokens": 1670
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "The individual is Sam Bankman-Fried, the founder of the failed cryptocurrency exchange FTX [1], [2], [3], [4].",
+          "confidence": null,
+          "seconds": 1.9279917920939624,
+          "calls": 2,
+          "tokens": 2349
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Bankman-Fried",
+          "text": "The individual is Sam Bankman-Fried, the founder of the failed cryptocurrency exchange FTX [1], [2], [3], [4].",
+          "confidence": 1.0,
+          "seconds": 2.779931335011497,
+          "calls": 3,
+          "tokens": 3057
+        }
+      }
+    },
+    {
+      "id": 1634,
+      "split": "dev",
+      "type": "inference_query",
+      "question": "Who became a significant figure in generative AI due to ChatGPT, is considered one of the most brilliant and impactful people in the tech industry, and has been accused by sources from both Fortune and TechCrunch of being ousted from a board that he allegedly misled?",
+      "answer": "Sam Altman",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Altman",
+          "text": "Sam Altman became a significant figure in generative AI and the tech industry due to ChatGPT [5], [10]. He has been ousted from OpenAI's board after sources from Fortune and TechCrunch reported he was accused of misleading the board or not being consistently candid [5], [10].",
+          "confidence": null,
+          "seconds": 4.00713162496686,
+          "calls": 1,
+          "tokens": 1614
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Altman",
+          "text": "Sam Altman became a significant figure in generative AI due to ChatGPT [2], is considered one of the most brilliant and impactful people in the tech industry [1], and was accused by OpenAI's board of not being consistently candid in his communications, leading to his ousting [2].",
+          "confidence": null,
+          "seconds": 5.347748249769211,
+          "calls": 2,
+          "tokens": 2019
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Sam Altman",
+          "text": "Sam Altman became a significant figure in generative AI due to ChatGPT [2], is considered one of the most brilliant and impactful people in the tech industry [1], and was accused by OpenAI's board of not being consistently candid in his communications, leading to his ousting [2].",
+          "confidence": 1.0,
+          "seconds": 9.569639124907553,
+          "calls": 3,
+          "tokens": 2537
+        }
+      }
+    },
+    {
+      "id": 1947,
+      "split": "dev",
+      "type": "inference_query",
+      "question": "Who is the individual under 30, once considered the wealthiest in that age group according to TechCrunch, who is facing allegations of fraud by the prosecution, and told Paradigm about his intentions for FTX's board structure, as reported by Cnbc | World Business News Leader?",
+      "answer": "Sam Bankman-Fried",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.141948292264715,
+          "calls": 1,
+          "tokens": 1612
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.99458766845055,
+          "calls": 5,
+          "tokens": 4018
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.780791168101132,
+          "calls": 5,
+          "tokens": 4018
+        }
+      }
+    },
+    {
+      "id": 77,
+      "split": "dev",
+      "type": "inference_query",
+      "question": "Which company, recently scrutinized by TechCrunch for both its antitrust legal defense involving document disclosure and the alleged harm its AI has caused to news publishers' revenue, also claims that its new generative AI model Gemini has capabilities that rival or exceed those of OpenAI's models?",
+      "answer": "Google",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.1010939998086542,
+          "calls": 1,
+          "tokens": 1535
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google is the company that has been scrutinized by TechCrunch regarding an antitrust lawsuit filed by news publishers over AI harms [2], and its new generative AI model, Gemini, claims capabilities that rival or exceed OpenAI's models [1].",
+          "confidence": null,
+          "seconds": 7.977484792005271,
+          "calls": 2,
+          "tokens": 1992
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Google",
+          "text": "Google is the company that has been scrutinized by TechCrunch regarding an antitrust lawsuit filed by news publishers over AI harms [2], and its new generative AI model, Gemini, claims capabilities that rival or exceed OpenAI's models [1].",
+          "confidence": 1.0,
+          "seconds": 10.747930876910686,
+          "calls": 3,
+          "tokens": 2465
+        }
+      }
+    },
+    {
+      "id": 621,
+      "split": "dev",
+      "type": "comparison_query",
+      "question": "Does the TechCrunch article on Meta's advertising practices involve the European Commission in a similar capacity to how the European Commission is involved in Amazon's iRobot purchase and Elon Musk's X company's DSA probe, as reported by TechCrunch in both cases?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes. The European Commission is involved in oversight and enforcement regarding Meta's practices under the Digital Services Act (DSA) and Digital Markets Act (DMA) [1], [3], [6], which is similar to its investigative role in the DSA probe into Elon Musk's X [5] and its formal competition concerns regarding Amazon's iRobot purchase [2].",
+          "confidence": null,
+          "seconds": 3.7128470009192824,
+          "calls": 1,
+          "tokens": 1626
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the TechCrunch article on Meta's advertising practices reports that the European Commission has an oversight role on Meta under the EU's Digital Services Act (DSA) and Digital Markets Act (DMA) [1], [3]. Similarly, the European Commission is involved in the EU's Digital Services Act (DSA) investigation into Elon Musk's X company [4]. (Note: Amazon's iRobot purchase involves competition concerns and probes by the European Commission, distinct from the DSA framework) [2].",
+          "confidence": null,
+          "seconds": 2.081619832897559,
+          "calls": 2,
+          "tokens": 2341
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the TechCrunch article on Meta's advertising practices reports that the European Commission has an oversight role on Meta under the EU's Digital Services Act (DSA) and Digital Markets Act (DMA) [1], [3]. Similarly, the European Commission is involved in the EU's Digital Services Act (DSA) investigation into Elon Musk's X company [4]. (Note: Amazon's iRobot purchase involves competition concerns and probes by the European Commission, distinct from the DSA framework) [2].",
+          "confidence": 0.6666666666666666,
+          "seconds": 3.05594087485224,
+          "calls": 3,
+          "tokens": 3190
+        }
+      }
+    },
+    {
+      "id": 2322,
+      "split": "dev",
+      "type": "comparison_query",
+      "question": "Does 'The Age' article suggest that Taylor Swift's interaction with Travis Kelce during her NFL takeover involves a different type of exchange than the one mentioned in 'The Independent - Life and Style' articles, with one discussing a friendship bracelet and the other an invitation to a game and openness about a personal relationship?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.0110266669653356,
+          "calls": 1,
+          "tokens": 1678
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 8.316969874082133,
+          "calls": 5,
+          "tokens": 4677
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 8.280796917155385,
+          "calls": 5,
+          "tokens": 4677
+        }
+      }
+    },
+    {
+      "id": 1009,
+      "split": "dev",
+      "type": "comparison_query",
+      "question": "Does the TechCrunch article suggest that users are turning to Snapchat for information about a specific region due to distrust in other platforms, while The Guardian article claims that Snapchat's platform has facilitated a different type of activity unrelated to information sharing?",
+      "answer": "Yes",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes. The TechCrunch article states that users are turning to Snapchat for information about Gaza as accusations of shadowbanning fuel distrust in platforms like Instagram and Facebook [1]. Meanwhile, The Guardian article claims that Snapchat's platform and features have facilitated drug sales by connecting dealers to young customers [3].",
+          "confidence": null,
+          "seconds": 4.447882166132331,
+          "calls": 1,
+          "tokens": 1522
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the TechCrunch article suggests that users are turning to Snapchat's Snap Map for firsthand perspectives and information about Gaza because distrust in platforms like Instagram and Facebook is fueled by accusations of shadowbanning Palestinian content [1]. Meanwhile, The Guardian article claims that Snapchat's platform and features have facilitated drug sales by connecting dealers to young customers, which is a different type of activity unrelated to information sharing [2].",
+          "confidence": null,
+          "seconds": 2.0989394581411034,
+          "calls": 2,
+          "tokens": 1913
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, the TechCrunch article suggests that users are turning to Snapchat's Snap Map for firsthand perspectives and information about Gaza because distrust in platforms like Instagram and Facebook is fueled by accusations of shadowbanning Palestinian content [1]. Meanwhile, The Guardian article claims that Snapchat's platform and features have facilitated drug sales by connecting dealers to young customers, which is a different type of activity unrelated to information sharing [2].",
+          "confidence": 1.0,
+          "seconds": 6.584930542157963,
+          "calls": 3,
+          "tokens": 2410
+        }
+      }
+    },
+    {
+      "id": 312,
+      "split": "dev",
+      "type": "comparison_query",
+      "question": "Does the CBSSports.com article claim that Caesars Sportsbook offers a different new customer bonus bet amount than the Sporting News article claims Caesars Sportsbook is expected to offer to new sign-ups in Vermont?",
+      "answer": "no",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.9448950828518718,
+          "calls": 1,
+          "tokens": 1776
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "No",
+          "text": "No, the CBSSports.com article does not claim that Caesars Sportsbook offers a different new customer bonus bet amount. Both the Sporting News article [1] and the CBSSports.com article [2] state that new customers can receive up to $1,000 in bonus bets if their first bet loses.",
+          "confidence": null,
+          "seconds": 12.904860500013456,
+          "calls": 5,
+          "tokens": 4209
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "No",
+          "text": "No, the CBSSports.com article does not claim that Caesars Sportsbook offers a different new customer bonus bet amount. Both the Sporting News article [1] and the CBSSports.com article [2] state that new customers can receive up to $1,000 in bonus bets if their first bet loses.",
+          "confidence": 1.0,
+          "seconds": 16.343282541725785,
+          "calls": 6,
+          "tokens": 4769
+        }
+      }
+    },
+    {
+      "id": 381,
+      "split": "dev",
+      "type": "temporal_query",
+      "question": "Between the Sporting News report on Inter Miami's season ticket prices following Lionel Messi's arrival published on October 4, 2023, and the Sporting News report on Inter Miami's inclusion in the MLS playoffs published on October 7, 2023, was there a change in the team's postseason prospects as reported by the news source?",
+      "answer": "no",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.642566499998793,
+          "calls": 1,
+          "tokens": 1767
+        },
+        "crag": {
+          "outcome": "wrong",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, there was a change in the team's postseason prospects. The report on October 4, 2023, discussed soaring season ticket prices following Lionel Messi's arrival [1], while the reports on October 7, 2023, indicated that Inter Miami's playoff hopes were on the line with their backs against the wall [2], leading to their official mathematical elimination from MLS playoff contention following a defeat to FC Cincinnati [3], [4].",
+          "confidence": null,
+          "seconds": 11.244514209218323,
+          "calls": 5,
+          "tokens": 6184
+        },
+        "crag_trust": {
+          "outcome": "wrong",
+          "status": "answered",
+          "short_answer": "Yes",
+          "text": "Yes, there was a change in the team's postseason prospects. The report on October 4, 2023, discussed soaring season ticket prices following Lionel Messi's arrival [1], while the reports on October 7, 2023, indicated that Inter Miami's playoff hopes were on the line with their backs against the wall [2], leading to their official mathematical elimination from MLS playoff contention following a defeat to FC Cincinnati [3], [4].",
+          "confidence": 1.0,
+          "seconds": 12.472068333067,
+          "calls": 6,
+          "tokens": 7798
+        }
+      }
+    },
+    {
+      "id": 1072,
+      "split": "dev",
+      "type": "temporal_query",
+      "question": "Between the TechCrunch report on Epic Games' antitrust battle with Google published on November 6, 2023, and the TechCrunch report on the class action antitrust suit against Google published on December 15, 2023, was there inconsistency in reporting Google's engagement in anticompetitive behavior?",
+      "answer": "no",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.292162416968495,
+          "calls": 1,
+          "tokens": 1550
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 20.993896124884486,
+          "calls": 5,
+          "tokens": 5141
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 20.79569345759228,
+          "calls": 5,
+          "tokens": 5141
+        }
+      }
+    },
+    {
+      "id": 508,
+      "split": "dev",
+      "type": "temporal_query",
+      "question": "After the report by Fortune on October 4, 2023, regarding Sam Bankman-Fried's use of a front for secret access to customer funds, and the subsequent report by TechCrunch on October 7, 2023, alleging that Sam Bankman-Fried knowingly committed fraud, did The Verge report on Sam Bankman-Fried's trial indicate consistent or inconsistent information regarding his actions related to customer funds?",
+      "answer": "Consistent",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Consistent",
+          "text": "The Verge reported on Sam Bankman-Fried's trial indicating that FTX had a \"multi-billion-dollar deficiency caused by his own misappropriation of customer funds\" [1], [2], [7], [9]. This information is consistent with the reports regarding his actions related to customer funds.",
+          "confidence": null,
+          "seconds": 1.2096284988801926,
+          "calls": 1,
+          "tokens": 1681
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.838182083331048,
+          "calls": 5,
+          "tokens": 4992
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.844886916223913,
+          "calls": 5,
+          "tokens": 4992
+        }
+      }
+    },
+    {
+      "id": 1288,
+      "split": "dev",
+      "type": "temporal_query",
+      "question": "After Wired reported on October 10, 2023, that Best Buy also had deals on Apple products, did The Verge's article on October 26, 2023, about the availability of deals on current Macs with M1, M2, or M3 chips indicate a consistent or inconsistent trend in the availability of Apple deals at retailers?",
+      "answer": "Consistent",
+      "systems": {
+        "plain": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "consistent",
+          "text": "The Verge's article on October 26, 2023, indicated that finding a deal on current Macs with M1, M2, or M3 chips is \"actually not that difficult\" and that \"it's not uncommon to see various current models\" discounted, which is consistent with Wired's previous report that Best Buy and other retailers had deals on Apple products [1], [3].",
+          "confidence": null,
+          "seconds": 3.9233822089154273,
+          "calls": 1,
+          "tokens": 1901
+        },
+        "crag": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Consistent",
+          "text": "The Verge's article on October 26, 2023, indicated that finding a deal on current Macs with M1, M2, or M3 chips is \"not that difficult\" and that \"it’s not uncommon to see various current models\" discounted [2], which is consistent with the trend reported earlier by Wired on October 10, 2023, that deals on Apple products were available at retailers like Best Buy [1].",
+          "confidence": null,
+          "seconds": 2.158970374846831,
+          "calls": 2,
+          "tokens": 2374
+        },
+        "crag_trust": {
+          "outcome": "correct",
+          "status": "answered",
+          "short_answer": "Consistent",
+          "text": "The Verge's article on October 26, 2023, indicated that finding a deal on current Macs with M1, M2, or M3 chips is \"not that difficult\" and that \"it’s not uncommon to see various current models\" discounted [2], which is consistent with the trend reported earlier by Wired on October 10, 2023, that deals on Apple products were available at retailers like Best Buy [1].",
+          "confidence": 1.0,
+          "seconds": 3.12890433287248,
+          "calls": 3,
+          "tokens": 2995
+        }
+      }
+    },
+    {
+      "id": 1444,
+      "split": "dev",
+      "type": "null_query",
+      "question": "Considering the information from a New York Times article discussing the new benefits of the American Express Platinum card and a Wall Street Journal report on the changes in the annual fee for the same card, which single letter represents both the starting character of the exclusive airport lounge that cardholders get access to and the first letter of the city where American Express's headquarters is located?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.222303373971954,
+          "calls": 1,
+          "tokens": 1613
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 9.079030958004296,
+          "calls": 3,
+          "tokens": 3382
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 9.057424792088568,
+          "calls": 3,
+          "tokens": 3382
+        }
+      }
+    },
+    {
+      "id": 514,
+      "split": "dev",
+      "type": "null_query",
+      "question": "Considering the character development discussed in the Variety article and the plot twists mentioned in the Hollywood Reporter's coverage, which character from the series \"Ahsoka\" is central to both narratives and is expected to have a significant impact on the Star Wars universe?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.356150500010699,
+          "calls": 1,
+          "tokens": 1559
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 6.218966208864003,
+          "calls": 3,
+          "tokens": 3158
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 6.180676500080153,
+          "calls": 3,
+          "tokens": 3158
+        }
+      }
+    },
+    {
+      "id": 2204,
+      "split": "dev",
+      "type": "null_query",
+      "question": "Considering the information from an article by The Verge on the changes to AppleCare's service coverage and a report by Bloomberg on the financial performance of Apple's services division, which letter represents the first initial of the executive at Apple who is overseeing the division that includes AppleCare?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.9156766240485013,
+          "calls": 1,
+          "tokens": 1550
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.959913126192987,
+          "calls": 3,
+          "tokens": 2991
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 10.951945002190769,
+          "calls": 3,
+          "tokens": 2991
+        }
+      }
+    },
+    {
+      "id": 2145,
+      "split": "dev",
+      "type": "null_query",
+      "question": "Considering the updates from a CNBC article on the latest Google Workspace features and the implications for remote work discussed in a Forbes article, which single letter represents the new keyboard shortcut introduced by Google Workspace for quickly starting a new document, as mentioned in both articles?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.591682250844315,
+          "calls": 1,
+          "tokens": 1579
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.786791583057493,
+          "calls": 3,
+          "tokens": 3267
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 2.757653916720301,
+          "calls": 3,
+          "tokens": 3267
+        }
+      }
+    },
+    {
+      "id": 357,
+      "split": "dev",
+      "type": "null_query",
+      "question": "Considering the information from a Washington Post article detailing recent legislative changes and a CNN report on upcoming municipal projects in Washington DC, which district, identified by its single-letter abbreviation, is both impacted by the new tax legislation and is the planned location for a new public transportation initiative?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.1200488747563213,
+          "calls": 1,
+          "tokens": 1525
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.9764492905233055,
+          "calls": 3,
+          "tokens": 3263
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 5.999733290402219,
+          "calls": 3,
+          "tokens": 3263
+        }
+      }
+    },
+    {
+      "id": 160,
+      "split": "dev",
+      "type": "null_query",
+      "question": "Considering the information from an article in The Economic Times about Dunzo's latest funding round and a piece from Business Standard detailing Dunzo's expansion plans into new cities, which city, starting with the letter 'B', is both a location where Dunzo has recently expanded its services and is also the city where one of its new investors is headquartered?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 1.0917274579405785,
+          "calls": 1,
+          "tokens": 1688
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 11.436717708362266,
+          "calls": 3,
+          "tokens": 3437
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 11.407831375254318,
+          "calls": 3,
+          "tokens": 3437
+        }
+      }
+    },
+    {
+      "id": 449,
+      "split": "dev",
+      "type": "null_query",
+      "question": "Considering the information from a New York Times article discussing the economic impact of Pismo's new policy and a BBC report on the environmental consequences of the same policy, which letter of the alphabet begins the name of the Pismo official who is both credited with spearheading the economic initiative and criticized for potential environmental oversight?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 0.9089237079024315,
+          "calls": 1,
+          "tokens": 1520
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 6.3913069581612945,
+          "calls": 3,
+          "tokens": 3195
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 6.368823581840843,
+          "calls": 3,
+          "tokens": 3195
+        }
+      }
+    },
+    {
+      "id": 587,
+      "split": "dev",
+      "type": "null_query",
+      "question": "Considering the information from a CNET article discussing the latest Chromebook security features and a separate Engadget article reviewing the performance of the newest Chromebook model, which letter represents the shared key feature highlighted for its importance in both security and performance?",
+      "answer": "Insufficient information.",
+      "systems": {
+        "plain": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 4.608643000945449,
+          "calls": 1,
+          "tokens": 1470
+        },
+        "crag": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.2177532489877194,
+          "calls": 3,
+          "tokens": 3113
+        },
+        "crag_trust": {
+          "outcome": "abstained",
+          "status": "abstained",
+          "short_answer": "",
+          "text": "I don't know. I couldn't find enough evidence to answer this.",
+          "confidence": null,
+          "seconds": 3.2087902911007404,
+          "calls": 3,
+          "tokens": 3113
+        }
+      }
+    }
+  ]
+}

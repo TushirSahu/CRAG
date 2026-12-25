@@ -1,38 +1,43 @@
-"""Smoke test for the API handler.
+import pytest
+from fastapi.testclient import TestClient
 
-Stubs the agent's ``run`` helper so the handler can be exercised without the
-live Gemini pipeline or API keys.
-"""
-import os
-import sys
-from unittest.mock import patch
-
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-import api.main as api_main
+from crag.api import app, get_deps
+from tests.test_agent import make
 
 
-def _fake_run(question, **kwargs):
-    return {
-        "generation": f"mock answer for: {question}",
-        "confidence": 0.9,
-        "documents": [{"metadata": {"source": "doc.pdf"}}],
-    }
+@pytest.fixture
+def client():
+    yield TestClient(app)
+    app.dependency_overrides.clear()
 
 
-def _run_smoke_check():
-    with patch.object(api_main, "_agent_run", _fake_run):
-        response = api_main.chat_with_agent(api_main.QueryRequest(question="What is ASC 842?"))
-
-    assert response["response"].startswith("mock answer")
-    assert response["confidence"] == 0.9
-    assert response["sources"] == ["doc.pdf"]
-    return response
+def use(deps):
+    app.dependency_overrides[get_deps] = lambda: deps
 
 
-def test_chat_endpoint_smoke():
-    _run_smoke_check()
+def test_ask_returns_answer(client):
+    use(make())
+    response = client.post("/ask", json={"question": "why?"})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "answered"
+    assert body["docs"][0]["source"] == "a.pdf"
+    assert body["confidence"] == 1.0
 
 
-if __name__ == "__main__":
-    _run_smoke_check()
-    print("✅ api smoke test passed")
+@pytest.mark.parametrize("question", ["  ", "x" * 1001])
+def test_bad_question_is_422(client, question):
+    use(make())
+    assert client.post("/ask", json={"question": question}).status_code == 422
+
+
+def test_agent_error_is_503(client):
+    use(make(generations=[RuntimeError("boom")]))
+    response = client.post("/ask", json={"question": "why?"})
+    assert response.status_code == 503
+    assert "boom" not in response.text
+
+
+def test_health_works_without_keys(client, monkeypatch):
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    assert client.get("/health").json() == {"status": "ok"}

@@ -1,0 +1,39 @@
+[project]
+name = "crag"
+version = "1.0.0"
+description = "A RAG agent that checks its evidence and says when it doesn't know"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "fastapi",
+    "fastembed",
+    "google-genai",
+    "lancedb",
+    "langgraph",
+    "pypdf",
+    "python-dotenv",
+    "streamlit",
+    "tavily-python",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = ["httpx", "pytest", "ruff"]
+eval = ["matplotlib"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
