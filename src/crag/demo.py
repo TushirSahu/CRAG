@@ -22,7 +22,7 @@ SETTINGS = replace(Settings(), db_path=".data/demo")
 EXAMPLES = {
     "documents": ("Answered from the papers", "How does Self-RAG decide when to retrieve?"),
     "multi_source": (
-        "Combines two papers",
+        "Combines a paper with the web",
         "How do RAPTOR and GraphRAG each use summaries?",
     ),
     "web": (
