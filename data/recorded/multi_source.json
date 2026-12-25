@@ -1,0 +1,32 @@
+{
+  "question": "How do RAPTOR and GraphRAG each use summaries?",
+  "recorded_at": "2026-12-25",
+  "steps": [
+    "Searched the papers: 10 passages found",
+    "Checked relevance: 2 useful",
+    "The answer is not in the evidence",
+    "Rewrote the search: RAPTOR and GraphRAG summary generation and retrieval comparison",
+    "Searched the web for more evidence",
+    "Checked relevance: 2 useful",
+    "Wrote an answer",
+    "Checked every claim: 100% supported"
+  ],
+  "answer": {
+    "status": "answered",
+    "text": "GraphRAG generates summaries in a bottom-up manner along a hierarchical structure of extracted communities, where summaries at higher levels recursively incorporate lower-level summaries to provide global descriptions and insights, and uses these summaries in a map-reduce process to answer queries [1]. RAPTOR builds a tree of summaries through hierarchical information compression, clustering and abstracting chunks at different levels, which allows it to answer both high-level thematic questions and low-level detail questions by traversing the tree [2].",
+    "short_answer": "GraphRAG generates bottom-up community summaries to answer queries via map-reduce processing, while RAPTOR builds a tree of clustered and abstracted chunk summaries for multi-scale retrieval across different levels.",
+    "docs": [
+      {
+        "content": "summaries are generated in a bottom-up manner following the hierarchical structure of extracted communities, with summaries at higher levels of the hierarchy recursively incorporating lower-level summaries. Together, these community summaries provide global descriptions and insights over the corpus. Finally, GraphRAG answers queries through map-reduce processing of community summaries; in the map step, the summaries are used to provide partial answers to the query independently and in parallel,",
+        "source": "GraphRAG.pdf",
+        "page": 2
+      },
+      {
+        "content": "# GraphRAG vs RAPTOR (Recursive Abstractive Processing)\n## Feature Comparison Matrix\n| Metric | GraphRAG | RAPTOR |\n|---|---|---|\n| Global Thematic Q&A Accuracy | High (Community Summaries) | High (Tree Summaries) |\n| Entity-Specific Lookup Accuracy | High (Entity Extraction) | Medium (Implicit in Chunks) |\n| Indexing Latency (1M Tokens) | ~15-30 min | ~5-10 min |\n| Query Latency (Local Context) | &lt; 1 sec | &lt; 1 sec | [...] \n## TL;DR Summary\n### RAPTOR: Hierarchical Information Compression\nEfficient multi-scale retrieval: RAPTOR builds a tree of summaries, clustering and abstracting chunks at different levels. This allows it to answer both high-level thematic questions and low-level detail questions by traversing the tree, offering a more balanced cost-profile than GraphRAG's exhaustive summarization. [...] \n## Verdict: Entity Precision or Thematic Coherence\nChoosing between GraphRAG's entity-centric grounding and RAPTOR's hierarchical summarization depends entirely on whether your questions target specific facts or broad themes.\n\nGraphRAG excels at entity precision and multi-hop reasoning because it grounds retrieval in a structured knowledge graph of extracted entities and relationships.",
+        "source": "https://inferensys.com/differences/context-engineering-and-retrieval-ranking-platforms/graphrag-vs-vector-rag-architectures/graphrag-vs-raptor-recursive-abstractive-processing",
+        "page": 0
+      }
+    ],
+    "confidence": 1.0
+  }
+}

@@ -23,8 +23,8 @@ The test split has 60 questions whose answer is in the articles and 40 that the 
 cannot answer. For the second group, the right response is "I don't know". Prompts and
 settings are tuned on the 20 dev questions only.
 
-- Each search returns 5 passages. After a second search, `crag` and `crag_trust` can answer from
-  up to 10, while `plain` always uses 5.
+- Each search returns 10 passages. After a second search, `crag` and `crag_trust` can answer from
+  up to 20, while `plain` always uses 10.
 - Answers are scored by matching the short reference answer, not by a second model.
 - Latency is model time plus search time. Saved replies keep their original model time,
   and waiting for rate limits is not counted.

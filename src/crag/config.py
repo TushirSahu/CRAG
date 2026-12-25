@@ -9,7 +9,7 @@ class Settings:
     llm_model: str = "gemini-3.5-flash-lite"
     chunk_size: int = 500
     chunk_overlap: int = 50
-    k: int = 5
+    k: int = 10
     min_confidence: float = 0.5
     fallback: Literal["web", "corpus"] = "web"
     trust_gate: bool = True
