@@ -9,6 +9,10 @@ grades the passages first. If they are weak, it rewrites the query and searches 
 Then it checks every claim in its answer against the sources, and refuses to answer if too few
 are supported.
 
+![The demo answers one question using web search, then declines another because no evidence exists](docs/images/demo.gif)
+
+*Recorded runs replayed in the demo.*
+
 ## How it works
 
 ```mermaid

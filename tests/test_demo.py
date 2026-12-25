@@ -23,9 +23,7 @@ def test_daily_limit_resets_next_day():
 
 
 def test_recorded_run_round_trip(tmp_path):
-    answer = Answer(
-        "answered", "text", "t", [{"content": "c", "source": "a.pdf", "page": 1}], 0.8
-    )
+    answer = Answer("answered", "text", "t", [{"content": "c", "source": "a.pdf", "page": 1}], 0.8)
     path = tmp_path / "run.json"
     demo.save_run(path, "why?", ["Searched", "Checked"], answer, date(2026, 1, 2))
     run = demo.load_run(path)
