@@ -47,3 +47,16 @@ def test_symbols_in_query(store, query):
 def test_search_respects_k(store):
     store.add_many([doc(f"word number {i}") for i in range(8)])
     assert len(store.search("word", 3)) == 3
+
+
+def test_search_works_after_crash_before_indexing(tmp_path, monkeypatch):
+    path = str(tmp_path / "db")
+    store = Store(path, FakeEmbedder())
+
+    def crash(*_, **__):
+        raise RuntimeError("killed")
+
+    monkeypatch.setattr(store._table, "create_index", crash)
+    with pytest.raises(RuntimeError):
+        store.add_many([doc("models should abstain")])
+    assert Store(path, FakeEmbedder()).search("abstain", 5) == [doc("models should abstain")]

@@ -28,11 +28,15 @@ class TimedStore:
     def __init__(self, store):
         self._store = store
         self.seconds = 0.0
+        self.failure: Exception | None = None
 
     def search(self, query, k):
         start = time.perf_counter()
         try:
             return self._store.search(query, k)
+        except Exception as error:
+            self.failure = error
+            raise
         finally:
             self.seconds += time.perf_counter() - start
 
@@ -63,8 +67,8 @@ def evaluate(questions: list[dict], llm: CachedLLM, store) -> list[dict]:
             timed = TimedStore(store)
             llm.usage.clear()
             answer = run_system(name, question["question"], llm, timed)
-            if llm.failure:
-                raise SystemExit(f"Stopped at question {number}: {llm.failure}\nRerun to resume.")
+            if failure := llm.failure or timed.failure:
+                raise SystemExit(f"Stopped at question {number}: {failure}\nRerun to resume.")
             systems[name] = {
                 "outcome": outcome(question, answer),
                 "status": answer.status,
@@ -98,6 +102,7 @@ def summarise(records: list[dict]) -> dict:
         seconds = sorted(run["seconds"] for _, run in runs)
         summary[name] = {
             **groups,
+            "unverified": sum(run["status"] == "unverified" for _, run in runs),
             "latency_median": statistics.median(seconds),
             "latency_p95": seconds[math.ceil(0.95 * len(seconds)) - 1],
             "calls_per_question": statistics.mean(run["calls"] for _, run in runs),
@@ -112,7 +117,7 @@ def main() -> None:
     split = parser.parse_args().split
 
     load_dotenv()
-    llm = CachedLLM(Gemini(SETTINGS.llm_model), Path(".data/eval_cache.jsonl"))
+    llm = CachedLLM(Gemini(SETTINGS.llm_model, attempts=1), Path(".data/eval_cache.jsonl"))
     store = Store(SETTINGS.db_path, Embedder(SETTINGS.embed_model))
     if store.count() == 0:
         print("Indexing the corpus. This takes a few minutes the first time.")

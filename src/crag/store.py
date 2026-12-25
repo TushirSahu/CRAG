@@ -34,6 +34,8 @@ class Store:
             ]
         )
         self._table = lancedb.connect(path).create_table("docs", schema=schema, exist_ok=True)
+        if not self._table.list_indices():
+            self._index()
 
     def count(self) -> int:
         return self._table.count_rows()
@@ -67,4 +69,7 @@ class Store:
 
     def _write(self, rows: list[dict]) -> None:
         self._table.add(rows)
+        self._index()
+
+    def _index(self) -> None:
         self._table.create_index("content", config=FTS(), replace=True)

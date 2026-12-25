@@ -17,12 +17,12 @@ class Call:
 
 
 class Gemini:
-    def __init__(self, model: str):
+    def __init__(self, model: str, attempts: int = 3):
         self.model = model
         self.usage: list[Call] = []
         self._client = genai.Client(
             http_options=types.HttpOptions(
-                timeout=60_000, retry_options=types.HttpRetryOptions(attempts=3)
+                timeout=60_000, retry_options=types.HttpRetryOptions(attempts=attempts)
             )
         )
 

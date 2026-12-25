@@ -1,10 +1,12 @@
 import json
 
 import pytest
+from google.genai import errors
 
 from crag.agent import Answer
 from crag.llm import Call
 from crag.prompts import Generation, Grades, Rewrite, Verification
+from eval import cache
 from eval.cache import CachedLLM
 from eval.data import sample
 from eval.run import evaluate, plain_rag, summarise
@@ -137,7 +139,15 @@ def test_summary_counts_by_group():
     records = [
         {
             "type": kind,
-            "systems": {"plain": {"outcome": result, "seconds": 1.0, "calls": 1, "tokens": 10}},
+            "systems": {
+                "plain": {
+                    "outcome": result,
+                    "status": "unverified" if result == "correct" else "answered",
+                    "seconds": 1.0,
+                    "calls": 1,
+                    "tokens": 10,
+                }
+            },
         }
         for kind, result in [
             ("null_query", "wrong"),
@@ -148,6 +158,7 @@ def test_summary_counts_by_group():
     plain = summarise(records)["plain"]
     assert (plain["unanswerable"]["wrong"], plain["unanswerable"]["abstained"]) == (1, 1)
     assert plain["answerable"]["correct"] == 1
+    assert plain["unverified"] == 1
     assert plain["calls_per_question"] == 1
     json.dumps(plain)
 
@@ -167,3 +178,29 @@ def test_evaluate_runs_every_system(tmp_path):
     }
     assert [s["calls"] for s in systems.values()] == [1, 2, 3]
     assert inner.calls == 3
+
+
+def test_store_failure_stops_the_run(tmp_path):
+    class BrokenStore:
+        def search(self, query, k):
+            raise ValueError("no index")
+
+    with pytest.raises(SystemExit, match="no index"):
+        evaluate([QUESTION], CachedLLM(CountingLLM(), tmp_path / "c.jsonl"), BrokenStore())
+
+
+def test_rate_limit_waits_and_retries(tmp_path, monkeypatch):
+    waits = []
+    monkeypatch.setattr(cache.time, "sleep", waits.append)
+
+    class Limited(CountingLLM):
+        def generate(self, prompt, schema):
+            if len(waits) < 2:
+                raise errors.ClientError(429, {"error": {"message": "slow down"}})
+            return super().generate(prompt, schema)
+
+    llm = CachedLLM(Limited(Rewrite(query="q")), tmp_path / "c.jsonl")
+    assert llm.generate("p", Rewrite) == Rewrite(query="q")
+    assert len(waits) == 2
+    assert llm.failure is None
+    assert llm.usage == [Call(1.5, 10, 2)]

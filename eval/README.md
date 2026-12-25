@@ -1,6 +1,6 @@
 # Benchmark
 
-Compares three systems that share the same model, retriever, and number of passages:
+Compares three systems that share the same model and retriever:
 
 - `plain`: search once, then answer or say the answer isn't there.
 - `crag`: grade the passages, and rewrite and search again once if they are weak.
@@ -23,8 +23,11 @@ The test split has 60 questions whose answer is in the articles and 40 that the 
 cannot answer. For the second group, the right response is "I don't know". Prompts and
 settings are tuned on the 20 dev questions only.
 
+- Each search returns 5 passages. After a second search, `crag` and `crag_trust` can answer from
+  up to 10, while `plain` always uses 5.
 - Answers are scored by matching the short reference answer, not by a second model.
-- Latency is model time plus search time. Saved replies keep their original model time.
+- Latency is model time plus search time. Saved replies keep their original model time,
+  and waiting for rate limits is not counted.
 - Intervals are 95% Wilson intervals. With 100 questions they are wide.
 - Web search is off, because the dataset defines "unanswerable" relative to its own articles
   and live search results change. The benchmark does **not** measure the web fallback.

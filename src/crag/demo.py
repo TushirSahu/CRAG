@@ -1,5 +1,4 @@
 import json
-import re
 import sys
 from dataclasses import asdict, replace
 from datetime import date
@@ -10,12 +9,12 @@ from dotenv import load_dotenv
 
 from crag.agent import Answer, Deps, stream
 from crag.config import Settings
-from crag.ingest import ingest
+from crag.ingest import load_file
 from crag.llm import Gemini
 from crag.store import Embedder, Store
 from crag.web import tavily_search
 
-DATA = Path(__file__).resolve().parents[2] / "data"
+DATA = Path("data")
 SAMPLE = DATA / "sample"
 RECORDED = DATA / "recorded"
 SETTINGS = replace(Settings(), db_path=".data/demo")
@@ -72,11 +71,6 @@ def describe(name: str, update: dict) -> str:
     return f"Checked every claim: {update['confidence']:.0%} supported"
 
 
-def plain(text: str) -> str:
-    """Escape Markdown so text from models and web pages cannot add links, images, or HTML."""
-    return re.sub(r"([\\`*_{}\[\]()#+\-!|$<>~:])", r"\\\1", text)
-
-
 def save_run(
     path: Path, question: str, steps: list[str], answer: Answer, recorded_at: date
 ) -> None:
@@ -99,7 +93,8 @@ def build_deps() -> Deps:
     llm = Gemini(SETTINGS.llm_model)
     store = Store(SETTINGS.db_path, Embedder(SETTINGS.embed_model))
     if store.count() == 0:
-        ingest(sorted(SAMPLE.glob("*.pdf")), store, SETTINGS)
+        papers = sorted(SAMPLE.glob("*.pdf"))
+        store.add_many([doc for paper in papers for doc in load_file(paper, SETTINGS)])
     return Deps(llm, store, tavily_search)
 
 

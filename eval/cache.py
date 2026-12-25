@@ -1,9 +1,14 @@
 import hashlib
 import json
+import time
 from dataclasses import asdict
 from pathlib import Path
 
+from google.genai import errors
+
 from crag.llm import Call, T
+
+WAITS = [15, 30, 60]
 
 
 class CachedLLM:
@@ -27,7 +32,7 @@ class CachedLLM:
         key = hashlib.sha256(identity.encode()).hexdigest()
         if key not in self._entries:
             try:
-                response = self._llm.generate(prompt, schema)
+                response = self._call(prompt, schema)
             except ValueError:
                 raise
             except Exception as error:
@@ -45,3 +50,13 @@ class CachedLLM:
         entry = self._entries[key]
         self.usage.append(Call(**entry["call"]))
         return schema(**entry["response"])
+
+    def _call(self, prompt: str, schema: type[T]) -> T:
+        for wait in WAITS:
+            try:
+                return self._llm.generate(prompt, schema)
+            except errors.APIError as error:
+                if error.code not in {429, 500, 503}:
+                    raise
+                time.sleep(wait)
+        return self._llm.generate(prompt, schema)

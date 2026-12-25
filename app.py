@@ -29,7 +29,7 @@ def show_answer(answer: Answer) -> None:
     if answer.status == "abstained":
         st.info(answer.text)
     else:
-        st.markdown(demo.plain(answer.text))
+        st.text(answer.text)
     if answer.status == "unverified":
         st.warning("The claim check could not run, so treat this answer with care.")
     if answer.confidence is not None:
@@ -72,7 +72,7 @@ def show_live(question: str) -> None:
         return
     st.session_state.asked = asked + 1
 
-    st.subheader(demo.plain(question))
+    st.text(question)
     with st.status("Working", expanded=True) as status:
         for name, update in stream(question, deps, demo.SETTINGS):
             if name != "answer":
